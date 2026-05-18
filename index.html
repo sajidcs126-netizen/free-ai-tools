@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart AI Tools – Best AI Tools Directory</title>
+<meta name="description" content="Smart AI Tools – Find the best free and paid AI tools for writing, image generation, video and more. اردو میں بھی دستیاب">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════
+   VARIABLES
+════════════════════════════════════ */
+:root {
+  --bg:       #05050f;
+  --bg2:      #09091a;
+  --surface:  #0e0e20;
+  --surface2: #141428;
+  --surface3: #1a1a32;
+  --border:   rgba(255,255,255,0.06);
+  --border2:  rgba(255,255,255,0.12);
+  --v:        #7c6fff;   /* violet */
+  --v2:       #a78bfa;
+  --pk:       #f472b6;   /* pink */
+  --tl:       #34d399;   /* teal */
+  --og:       #fb923c;   /* orange */
+  --yw:       #fbbf24;   /* yellow */
+  --text:     #f1f1ff;
+  --text2:    #9494b8;
+  --muted:    #55556a;
+  --nav-h:    68px;
+  --r:        18px;
+  --font:     'Outfit', sans-serif;
+  --font-ur:  'Noto Nastaliq Urdu', serif;
+}
+
+[data-theme="light"] {
+  --bg:      #f0f0fc;
+  --bg2:     #e8e8f8;
+  --surface: #ffffff;
+  --surface2:#f4f4ff;
+  --surface3:#ececfa;
+  --border:  rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.13);
+  --text:    #0f0f2a;
+  --text2:   #4a4a70;
+  --muted:   #9090b0;
+}
+
+/* ════════════════════════════════════
+   RESET
+════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:background .35s,color .35s;
+}
+
+/* Urdu RTL mode */
+[data-lang="ur"] body,
+[data-lang="ur"] .ur { font-family: var(--font-ur) !important; }
+[data-lang="ur"] { direction: rtl; }
+[data-lang="ur"] .nav-center,
+[data-lang="ur"] .hero-stats,
+[data-lang="ur"] .cat-grid,
+[data-lang="ur"] .footer-grid { direction: rtl; }
+
+/* ════════════════════════════════════
+   LOADER
+════════════════════════════════════ */
+#loader{
+  position:fixed;inset:0;
+  background:var(--bg);
+  z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:2rem;
+  transition:opacity .6s,visibility .6s;
+}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none;}
+
+.load-ring{
+  width:64px;height:64px;border-radius:50%;
+  border:3px solid var(--surface3);
+  border-top-color:var(--v);
+  border-right-color:var(--pk);
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.load-txt{
+  font-size:1.1rem;font-weight:700;letter-spacing:2px;
+  background:linear-gradient(135deg,var(--v),var(--pk));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ════════════════════════════════════
+   NOISE TEXTURE OVERLAY
+════════════════════════════════════ */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1;
+  opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ════════════════════════════════════
+   NAV
+════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;
+  background:rgba(5,5,15,.75);
+  backdrop-filter:blur(28px) saturate(180%);
+  border-bottom:1px solid var(--border);
+  transition:background .35s;
+}
+[data-theme="light"] nav{background:rgba(240,240,252,.8);}
+
+.logo{
+  font-size:1.2rem;font-weight:800;letter-spacing:-.5px;
+  background:linear-gradient(135deg,var(--v),var(--pk));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  cursor:pointer;user-select:none;display:flex;align-items:center;gap:.4rem;
+}
+
+.nav-center{display:flex;align-items:center;gap:.15rem;}
+.nav-center a{
+  color:var(--text2);text-decoration:none;font-size:.855rem;font-weight:600;
+  padding:.42rem .9rem;border-radius:10px;transition:all .2s;cursor:pointer;
+}
+.nav-center a:hover{color:var(--text);background:var(--surface2);}
+.nav-center a.on{color:var(--v);background:rgba(124,111,255,.12);}
+
+.nav-right{display:flex;align-items:center;gap:.6rem;}
+
+/* Language toggle */
+.lang-btn{
+  display:flex;align-items:center;gap:0;
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:10px;overflow:hidden;
+}
+.lang-opt{
+  padding:.38rem .8rem;font-size:.78rem;font-weight:700;
+  cursor:pointer;color:var(--text2);transition:all .2s;border:none;
+  background:transparent;font-family:var(--font);
+}
+.lang-opt.on{background:var(--v);color:#fff;}
+.lang-opt:first-child{border-right:1px solid var(--border2);}
+
+.theme-btn{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text2);font-size:1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.theme-btn:hover{border-color:var(--border2);color:var(--text);}
+
+.btn-nav{
+  padding:.42rem 1.1rem;border-radius:10px;
+  background:linear-gradient(135deg,var(--v),#9333ea);
+  border:none;color:#fff;font-size:.82rem;font-weight:700;
+  cursor:pointer;font-family:var(--font);transition:opacity .2s,transform .1s;
+}
+.btn-nav:hover{opacity:.85;transform:translateY(-1px);}
+
+/* Hamburger */
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.ham span{display:block;width:22px;height:2px;background:var(--text2);border-radius:99px;transition:all .3s;}
+
+/* Mobile drawer */
+.drawer{
+  display:none;position:fixed;
+  top:var(--nav-h);left:0;right:0;
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:1rem;z-index:499;flex-direction:column;gap:.2rem;
+}
+.drawer.open{display:flex;}
+.drawer a{
+  color:var(--text2);text-decoration:none;padding:.72rem 1rem;
+  border-radius:10px;font-size:.95rem;font-weight:600;transition:all .2s;cursor:pointer;
+}
+.drawer a:hover{color:var(--text);background:var(--surface2);}
+.drawer a.on{color:var(--v);background:rgba(124,111,255,.1);}
+
+/* ════════════════════════════════════
+   PAGE SYSTEM
+════════════════════════════════════ */
+.page{display:none;padding-top:var(--nav-h);min-height:100vh;}
+.page.on{display:block;animation:rise .45s cubic-bezier(.22,1,.36,1);}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ════════════════════════════════════
+   LAYOUT HELPERS
+════════════════════════════════════ */
+.wrap{max-width:1160px;margin:0 auto;padding:0 1.5rem;}
+.sec{padding:4rem 0;}
+
+.label{
+  font-size:.68rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.16em;color:var(--v);margin-bottom:.5rem;
+}
+.h1{
+  font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;
+  letter-spacing:-.03em;margin-bottom:.5rem;
+  font-family:var(--font);
+}
+.sub{color:var(--text2);font-size:.95rem;line-height:1.75;max-width:540px;margin-bottom:2.5rem;}
+
+/* ════════════════════════════════════
+   HERO
+════════════════════════════════════ */
+.hero{
+  position:relative;overflow:hidden;
+  padding:7rem 1.5rem 5rem;text-align:center;
+}
+
+/* Mesh gradient background */
+.hero-mesh{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 30%, rgba(124,111,255,.18) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 20%, rgba(244,114,182,.13) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 60% 80%, rgba(52,211,153,.08) 0%, transparent 70%);
+}
+
+/* Animated grid lines */
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(124,111,255,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,111,255,.06) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(124,111,255,.1);border:1px solid rgba(124,111,255,.25);
+  border-radius:99px;padding:.35rem 1.1rem;
+  font-size:.76rem;font-weight:700;color:var(--v);
+  margin-bottom:2rem;text-transform:uppercase;letter-spacing:.08em;
+  animation:rise .6s .1s both;
+}
+
+.hero h1{
+  font-size:clamp(2.4rem,7vw,5.5rem);font-weight:900;
+  line-height:1.02;letter-spacing:-.04em;margin-bottom:1.5rem;
+  animation:rise .6s .2s both;
+}
+.hero h1 .g{
+  background:linear-gradient(135deg,var(--v) 0%,var(--pk) 50%,var(--tl) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+.hero-sub{
+  color:var(--text2);font-size:1.05rem;max-width:500px;
+  margin:0 auto 2.5rem;line-height:1.8;font-weight:400;
+  animation:rise .6s .3s both;
+}
+
+/* Search */
+.hero-search{
+  max-width:540px;margin:0 auto 2.5rem;
+  position:relative;animation:rise .6s .4s both;
+}
+.hero-search input{
+  width:100%;padding:1.05rem 1rem 1.05rem 3.2rem;
+  background:var(--surface);border:1.5px solid var(--border2);
+  border-radius:16px;color:var(--text);
+  font-family:var(--font);font-size:.95rem;outline:none;
+  transition:border-color .25s,box-shadow .25s;
+}
+.hero-search input:focus{
+  border-color:var(--v);
+  box-shadow:0 0 0 4px rgba(124,111,255,.12);
+}
+.hero-search input::placeholder{color:var(--muted);}
+.hero-search .si{
+  position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);
+  color:var(--muted);pointer-events:none;font-size:1.05rem;
+}
+.hero-search .sb{
+  position:absolute;right:.55rem;top:50%;transform:translateY(-50%);
+  background:linear-gradient(135deg,var(--v),#9333ea);
+  border:none;border-radius:11px;padding:.58rem 1.3rem;
+  color:#fff;font-weight:700;font-size:.85rem;
+  cursor:pointer;font-family:var(--font);transition:opacity .2s;
+}
+.hero-search .sb:hover{opacity:.85;}
+
+/* Stats */
+.hero-stats{
+  display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;
+  margin-bottom:0;animation:rise .6s .5s both;
+}
+.stat{text-align:center;}
+.stat-n{
+  font-size:2rem;font-weight:900;letter-spacing:-.04em;
+  background:linear-gradient(135deg,var(--v),var(--pk));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-l{color:var(--muted);font-size:.78rem;margin-top:.1rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;}
+
+/* ════════════════════════════════════
+   AD SLOT
+════════════════════════════════════ */
+.ad{
+  background:var(--surface);border:1px dashed var(--border2);
+  border-radius:14px;padding:1.25rem;text-align:center;
+  color:var(--muted);font-size:.78rem;margin:1.5rem 0;
+}
+.ad strong{
+  display:block;font-size:.65rem;text-transform:uppercase;
+  letter-spacing:.12em;margin-bottom:.3rem;
+}
+
+/* ════════════════════════════════════
+   CATEGORY CARDS
+════════════════════════════════════ */
+.cat-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;
+}
+
+.cat-card{
+  position:relative;overflow:hidden;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:22px;padding:2rem 1.75rem;
+  cursor:pointer;transition:all .3s cubic-bezier(.22,1,.36,1);
+}
+.cat-card:hover{transform:translateY(-6px);}
+.cat-card.w:hover{border-color:rgba(124,111,255,.45);box-shadow:0 20px 60px rgba(124,111,255,.12);}
+.cat-card.im:hover{border-color:rgba(244,114,182,.45);box-shadow:0 20px 60px rgba(244,114,182,.12);}
+.cat-card.v:hover{border-color:rgba(52,211,153,.45);box-shadow:0 20px 60px rgba(52,211,153,.12);}
+
+/* Animated gradient blob per card */
+.cat-card .blob{
+  position:absolute;width:180px;height:180px;border-radius:50%;
+  bottom:-60px;right:-60px;filter:blur(50px);
+  opacity:0;transition:opacity .4s;pointer-events:none;
+}
+.cat-card:hover .blob{opacity:.4;}
+.cat-card.w .blob{background:var(--v);}
+.cat-card.im .blob{background:var(--pk);}
+.cat-card.v .blob{background:var(--tl);}
+
+.cat-icon{
+  width:54px;height:54px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;margin-bottom:1.25rem;
+}
+.cat-card.w .cat-icon{background:rgba(124,111,255,.13);}
+.cat-card.im .cat-icon{background:rgba(244,114,182,.13);}
+.cat-card.v .cat-icon{background:rgba(52,211,153,.13);}
+
+.cat-card h3{font-size:1.05rem;font-weight:800;margin-bottom:.4rem;}
+.cat-card p{color:var(--text2);font-size:.84rem;line-height:1.65;}
+.cat-cnt{
+  display:inline-block;margin-top:1rem;
+  font-size:.72rem;font-weight:800;padding:.22rem .7rem;border-radius:99px;
+}
+.cat-card.w .cat-cnt{background:rgba(124,111,255,.13);color:var(--v);}
+.cat-card.im .cat-cnt{background:rgba(244,114,182,.13);color:var(--pk);}
+.cat-card.v .cat-cnt{background:rgba(52,211,153,.13);color:var(--tl);}
+
+/* ════════════════════════════════════
+   POPULAR STRIP
+════════════════════════════════════ */
+.pop-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem;
+}
+.pop-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:1.1rem 1.1rem;
+  display:flex;align-items:center;gap:.85rem;
+  cursor:pointer;transition:all .2s;
+}
+.pop-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.2);}
+.pop-em{
+  width:42px;height:42px;border-radius:11px;
+  background:var(--surface2);display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;
+}
+.pop-nm{font-weight:700;font-size:.9rem;}
+.pop-tp{color:var(--muted);font-size:.74rem;margin-top:.1rem;}
+
+/* ════════════════════════════════════
+   TOOLS PAGE
+════════════════════════════════════ */
+.tools-bar{
+  display:flex;flex-wrap:wrap;gap:1rem;
+  align-items:flex-end;justify-content:space-between;
+  padding:2.5rem 0 1.5rem;
+}
+
+.filters{display:flex;flex-direction:column;gap:.6rem;}
+.ftabs{display:flex;gap:.35rem;flex-wrap:wrap;}
+.ft{
+  padding:.38rem .95rem;border-radius:9px;
+  border:1px solid var(--border);background:transparent;
+  color:var(--text2);font-size:.8rem;font-weight:700;
+  cursor:pointer;font-family:var(--font);transition:all .2s;
+}
+.ft:hover{color:var(--text);border-color:var(--border2);}
+.ft.on{background:var(--v);border-color:var(--v);color:#fff;}
+
+.search-wrap{
+  display:flex;align-items:center;gap:.6rem;
+  background:var(--surface);border:1.5px solid var(--border2);
+  border-radius:11px;padding:.6rem 1rem;min-width:240px;
+  transition:border-color .2s;
+}
+.search-wrap:focus-within{border-color:var(--v);}
+.search-wrap input{
+  background:transparent;border:none;outline:none;
+  color:var(--text);font-family:var(--font);font-size:.875rem;width:100%;
+}
+.search-wrap input::placeholder{color:var(--muted);}
+
+/* Tool Grid */
+.tgrid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:1.25rem;padding-bottom:4rem;
+}
+
+.tool{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:1.5rem;transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.tool::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--v),var(--pk));
+  opacity:0;transition:opacity .3s;
+}
+.tool:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.3);}
+.tool:hover::before{opacity:1;}
+.tool.sp{border-color:rgba(251,146,60,.25);}
+
+.tool-top{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1rem;}
+.tool-em{
+  width:50px;height:50px;border-radius:14px;
+  background:var(--surface2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;flex-shrink:0;transition:transform .2s;
+}
+.tool:hover .tool-em{transform:scale(1.08);}
+.tool-nm{font-size:1.05rem;font-weight:800;margin-bottom:.2rem;}
+.tool-ft{color:var(--text2);font-size:.8rem;}
+.tool-rat{display:flex;align-items:center;gap:.4rem;margin-top:.3rem;}
+.rat-n{font-size:.76rem;font-weight:800;color:var(--yw);}
+
+/* Tags */
+.tags{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.85rem;}
+.tag{
+  display:inline-flex;align-items:center;
+  padding:.2rem .6rem;border-radius:7px;
+  font-size:.7rem;font-weight:800;letter-spacing:.02em;
+}
+.tw{background:rgba(124,111,255,.12);color:var(--v);}
+.ti{background:rgba(244,114,182,.12);color:var(--pk);}
+.tv{background:rgba(52,211,153,.12);color:var(--tl);}
+.tf{background:rgba(52,211,153,.12);color:var(--tl);}
+.tp{background:rgba(244,114,182,.12);color:var(--pk);}
+.tpop{background:rgba(251,191,36,.12);color:var(--yw);}
+.tsp{background:rgba(251,146,60,.12);color:var(--og);}
+.tnew{background:rgba(124,111,255,.12);color:var(--v);}
+
+.tool-desc{color:var(--text2);font-size:.85rem;line-height:1.7;margin-bottom:1.25rem;}
+
+.tool-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;}
+.visit{
+  display:inline-flex;align-items:center;gap:.35rem;
+  color:var(--v);font-size:.82rem;font-weight:700;
+  text-decoration:none;transition:gap .2s;
+}
+.visit:hover{gap:.6rem;}
+
+.btn-rate{
+  padding:.32rem .8rem;border-radius:8px;
+  background:rgba(124,111,255,.1);color:var(--v);
+  border:none;font-size:.74rem;font-weight:700;
+  cursor:pointer;font-family:var(--font);transition:all .2s;
+}
+.btn-rate:hover{background:rgba(124,111,255,.2);}
+
+.btn-aff{
+  padding:.32rem .8rem;border-radius:8px;
+  background:rgba(251,146,60,.1);color:var(--og);
+  border:none;font-size:.74rem;font-weight:700;
+  cursor:pointer;font-family:var(--font);transition:all .2s;
+}
+.btn-aff:hover{background:rgba(251,146,60,.2);}
+
+.no-res{
+  grid-column:1/-1;text-align:center;padding:5rem;color:var(--text2);
+}
+.no-res h3{font-size:1.3rem;font-weight:800;margin-bottom:.5rem;}
+
+/* ════════════════════════════════════
+   RATING MODAL
+════════════════════════════════════ */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.65);
+  backdrop-filter:blur(8px);z-index:800;
+  display:flex;align-items:center;justify-content:center;padding:1rem;
+  opacity:0;visibility:hidden;transition:all .25s;
+}
+.overlay.open{opacity:1;visibility:visible;}
+.modal{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:22px;padding:2rem;max-width:420px;width:100%;
+  transform:scale(.9) translateY(20px);transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.overlay.open .modal{transform:none;}
+.modal h3{font-size:1.2rem;font-weight:800;margin-bottom:.4rem;}
+.modal p{color:var(--text2);font-size:.875rem;margin-bottom:1.5rem;}
+.star-row{display:flex;gap:.5rem;margin-bottom:1.5rem;}
+.star-row span{font-size:1.9rem;cursor:pointer;opacity:.3;transition:all .15s;}
+.star-row span:hover,.star-row span.sel{opacity:1;transform:scale(1.2);}
+.modal textarea{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  border-radius:11px;padding:.85rem 1rem;color:var(--text);
+  font-family:var(--font);font-size:.875rem;outline:none;
+  resize:vertical;min-height:90px;margin-bottom:1rem;transition:border-color .2s;
+}
+.modal textarea:focus{border-color:var(--v);}
+.modal-btns{display:flex;gap:.75rem;justify-content:flex-end;}
+.btn-cancel{
+  padding:.6rem 1.2rem;border-radius:10px;
+  background:var(--surface2);border:1px solid var(--border2);
+  color:var(--text2);font-family:var(--font);font-size:.875rem;
+  font-weight:700;cursor:pointer;transition:all .2s;
+}
+.btn-ok{
+  padding:.6rem 1.4rem;border-radius:10px;
+  background:linear-gradient(135deg,var(--v),#9333ea);
+  border:none;color:#fff;font-family:var(--font);
+  font-size:.875rem;font-weight:700;cursor:pointer;transition:opacity .2s;
+}
+.btn-ok:hover{opacity:.85;}
+
+/* ════════════════════════════════════
+   BLOG
+════════════════════════════════════ */
+.blog-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:1.5rem;
+}
+.blog-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;overflow:hidden;cursor:pointer;transition:all .28s;
+}
+.blog-card:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,.3);border-color:var(--border2);}
+.blog-thumb{
+  height:155px;display:flex;align-items:center;
+  justify-content:center;font-size:3.8rem;
+}
+.b1{background:linear-gradient(135deg,rgba(124,111,255,.2),rgba(147,51,234,.1));}
+.b2{background:linear-gradient(135deg,rgba(244,114,182,.2),rgba(251,146,60,.1));}
+.b3{background:linear-gradient(135deg,rgba(52,211,153,.2),rgba(124,111,255,.1));}
+.b4{background:linear-gradient(135deg,rgba(251,191,36,.2),rgba(251,146,60,.1));}
+.blog-body{padding:1.5rem;}
+.blog-meta{display:flex;align-items:center;gap:.7rem;margin-bottom:.75rem;}
+.blog-date{color:var(--muted);font-size:.76rem;font-weight:600;}
+.blog-card h3{font-size:1.02rem;font-weight:800;margin-bottom:.5rem;line-height:1.35;}
+.blog-card p{color:var(--text2);font-size:.83rem;line-height:1.65;margin-bottom:.85rem;}
+.read{color:var(--v);font-size:.82rem;font-weight:700;text-decoration:none;}
+
+/* ════════════════════════════════════
+   ABOUT
+════════════════════════════════════ */
+.about-wrap{max-width:700px;margin:0 auto;padding:3rem 1.5rem;}
+.about-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;padding:2.5rem;position:relative;overflow:hidden;
+  margin-bottom:1.5rem;
+}
+.about-card::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,111,255,.14),transparent 70%);
+}
+.av{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--v),var(--pk));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;font-weight:900;color:#fff;margin-bottom:1.5rem;
+}
+.about-nm{font-size:1.8rem;font-weight:900;margin-bottom:.3rem;}
+.about-loc{display:flex;align-items:center;gap:.4rem;color:var(--text2);font-size:.875rem;margin-bottom:1.5rem;}
+.about-bio{
+  color:var(--text2);line-height:1.85;
+  border-left:3px solid var(--v);padding-left:1rem;
+  margin-bottom:1.5rem;font-size:.95rem;
+}
+.info-row{
+  display:flex;align-items:center;gap:.85rem;
+  background:var(--surface2);border-radius:11px;
+  padding:.85rem 1rem;margin-top:.5rem;font-size:.875rem;
+}
+
+/* ════════════════════════════════════
+   CONTACT
+════════════════════════════════════ */
+.contact-wrap{max-width:620px;margin:0 auto;padding:3rem 1.5rem;}
+.contact-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:2.5rem;}
+.email-row{
+  display:flex;align-items:center;gap:.75rem;
+  background:rgba(124,111,255,.08);border:1px solid rgba(124,111,255,.2);
+  border-radius:12px;padding:1rem 1.25rem;margin-bottom:2rem;
+  color:var(--v);font-size:.9rem;font-weight:600;
+}
+.fg{margin-bottom:1rem;}
+.fg label{
+  display:block;font-size:.76rem;font-weight:800;
+  color:var(--muted);margin-bottom:.4rem;
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.fg input,.fg textarea,.fg select{
+  width:100%;background:var(--surface2);border:1.5px solid var(--border);
+  border-radius:11px;padding:.82rem 1rem;color:var(--text);
+  font-family:var(--font);font-size:.9rem;outline:none;
+  transition:border-color .2s,box-shadow .2s;resize:vertical;
+}
+.fg input:focus,.fg textarea:focus{border-color:var(--v);box-shadow:0 0 0 3px rgba(124,111,255,.1);}
+.fg textarea{min-height:120px;}
+.fg select{appearance:none;cursor:pointer;}
+.btn-send{
+  width:100%;padding:.95rem;
+  background:linear-gradient(135deg,var(--v),#9333ea);
+  border:none;border-radius:12px;color:#fff;
+  font-family:var(--font);font-size:.95rem;font-weight:800;
+  cursor:pointer;transition:opacity .2s,transform .1s;margin-top:.5rem;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+}
+.btn-send:hover{opacity:.88;transform:translateY(-1px);}
+
+/* ════════════════════════════════════
+   POLICY PAGES
+════════════════════════════════════ */
+.pol-wrap{max-width:780px;margin:0 auto;padding:3rem 1.5rem;}
+.pol-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:2.5rem;}
+.pol-card h1{font-size:1.8rem;font-weight:900;margin-bottom:.4rem;}
+.pol-upd{color:var(--muted);font-size:.8rem;margin-bottom:2rem;}
+.pol-card h2{font-size:1.05rem;font-weight:800;margin:1.75rem 0 .6rem;color:var(--v);}
+.pol-card p{color:var(--text2);font-size:.9rem;line-height:1.85;margin-bottom:.75rem;}
+.pol-card ul{color:var(--text2);font-size:.9rem;line-height:1.85;padding-left:1.5rem;margin-bottom:.75rem;}
+
+/* ════════════════════════════════════
+   FOOTER
+════════════════════════════════════ */
+footer{border-top:1px solid var(--border);padding:3rem 1.5rem 2rem;margin-top:2rem;}
+.foot-grid{
+  max-width:1160px;margin:0 auto;
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:2.5rem;margin-bottom:2.5rem;
+}
+.foot-brand p{color:var(--text2);font-size:.85rem;line-height:1.75;margin-top:.75rem;max-width:230px;}
+.foot-col h4{font-size:.88rem;font-weight:800;margin-bottom:.85rem;}
+.foot-col a{
+  display:block;color:var(--text2);font-size:.84rem;
+  margin-bottom:.45rem;cursor:pointer;text-decoration:none;transition:color .2s;
+}
+.foot-col a:hover{color:var(--v);}
+.foot-bottom{
+  max-width:1160px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;
+  padding-top:1.5rem;border-top:1px solid var(--border);
+}
+.foot-bottom p{color:var(--muted);font-size:.8rem;}
+.foot-bottom span{color:var(--v);}
+
+/* ════════════════════════════════════
+   BACK TO TOP
+════════════════════════════════════ */
+#btt{
+  position:fixed;bottom:2rem;right:2rem;
+  width:44px;height:44px;border-radius:13px;
+  background:linear-gradient(135deg,var(--v),#9333ea);
+  border:none;color:#fff;font-size:1.1rem;
+  cursor:pointer;z-index:400;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(124,111,255,.45);
+  opacity:0;transform:translateY(20px);
+  transition:all .3s;pointer-events:none;
+}
+#btt.vis{opacity:1;transform:none;pointer-events:all;}
+#btt:hover{transform:translateY(-3px);}
+
+/* ════════════════════════════════════
+   TOAST
+════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:2rem;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:13px;padding:.9rem 1.6rem;
+  font-size:.875rem;color:var(--text);z-index:900;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════ */
+@media(max-width:900px){
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:680px){
+  .cat-grid{grid-template-columns:1fr;}
+  .nav-center{display:none;}
+  .ham{display:flex;}
+  .foot-grid{grid-template-columns:1fr;gap:1.5rem;}
+  .tools-bar{flex-direction:column;align-items:stretch;}
+  .search-wrap{min-width:0;width:100%;}
+  .hero h1{font-size:2.4rem;}
+  .hero-stats{gap:1.75rem;}
+}
+@media(max-width:420px){
+  nav{padding:0 1rem;}
+  .hero{padding:5rem 1rem 3rem;}
+  .about-card,.contact-card,.pol-card{padding:1.5rem;}
+}
+/* ════════════════════════════════════
+   FREELANCE PAGE
+════════════════════════════════════ */
+--up:#14a800; --fv:#1dbf73;
+.fl-hero{position:relative;overflow:hidden;padding:5rem 1.5rem 4rem;text-align:center;}
+.fl-mesh{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 50% at 20% 30%,rgba(20,168,0,.12) 0%,transparent 70%),radial-gradient(ellipse 50% 45% at 80% 25%,rgba(29,191,115,.1) 0%,transparent 70%),radial-gradient(ellipse 40% 55% at 55% 80%,rgba(124,111,255,.1) 0%,transparent 70%);}
+.fl-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(20,168,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(20,168,0,.05) 1px,transparent 1px);background-size:55px 55px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);}
+.fl-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(20,168,0,.1);border:1px solid rgba(20,168,0,.25);border-radius:99px;padding:.35rem 1.1rem;font-size:.76rem;font-weight:700;color:#14a800;margin-bottom:1.8rem;text-transform:uppercase;letter-spacing:.08em;animation:rise .5s .1s both;}
+[data-theme="light"] .fl-badge{color:#0d7a00;}
+.fl-hero h1{font-size:clamp(2.2rem,6vw,4.5rem);font-weight:900;line-height:1.05;letter-spacing:-.04em;margin-bottom:1.2rem;animation:rise .5s .2s both;}
+.g-up{background:linear-gradient(135deg,#14a800,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.g-fv{background:linear-gradient(135deg,#ff7eb3,#1dbf73);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.fl-sub{color:var(--text2);font-size:1rem;max-width:520px;margin:0 auto 2.5rem;line-height:1.8;animation:rise .5s .3s both;}
+.ppills{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;animation:rise .5s .4s both;}
+.ppill{display:flex;align-items:center;gap:.6rem;padding:.7rem 1.4rem;border-radius:99px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .25s;cursor:pointer;border:none;font-family:var(--font);}
+.ppill-up{background:rgba(20,168,0,.12);border:1.5px solid rgba(20,168,0,.3);color:#14a800;}
+.ppill-up:hover{background:rgba(20,168,0,.2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,168,0,.2);}
+.ppill-fv{background:rgba(29,191,115,.12);border:1.5px solid rgba(29,191,115,.3);color:#1dbf73;}
+.ppill-fv:hover{background:rgba(29,191,115,.2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(29,191,115,.2);}
+.earn-stats{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;animation:rise .5s .5s both;}
+.es{text-align:center;}
+.es-n{font-size:1.9rem;font-weight:900;letter-spacing:-.03em;background:linear-gradient(135deg,#14a800,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.es-l{color:var(--muted);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-top:.1rem;}
+.aff-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;}
+.aff-card{border-radius:22px;padding:2rem;position:relative;overflow:hidden;transition:all .3s;}
+.aff-card:hover{transform:translateY(-5px);}
+.aff-card.upw{background:linear-gradient(135deg,rgba(20,168,0,.08),rgba(20,168,0,.03));border:1.5px solid rgba(20,168,0,.2);}
+.aff-card.upw:hover{border-color:rgba(20,168,0,.45);box-shadow:0 24px 60px rgba(20,168,0,.12);}
+.aff-card.fvr{background:linear-gradient(135deg,rgba(29,191,115,.08),rgba(29,191,115,.03));border:1.5px solid rgba(29,191,115,.2);}
+.aff-card.fvr:hover{border-color:rgba(29,191,115,.45);box-shadow:0 24px 60px rgba(29,191,115,.12);}
+.aff-logo{display:flex;align-items:center;gap:.85rem;margin-bottom:1.5rem;}
+.aff-ico{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;}
+.upw .aff-ico{background:rgba(20,168,0,.15);}
+.fvr .aff-ico{background:rgba(29,191,115,.15);}
+.aff-bname{font-size:1.4rem;font-weight:900;letter-spacing:-.02em;}
+.upw .aff-bname{color:#14a800;}
+.fvr .aff-bname{color:#1dbf73;}
+.aff-tag{color:var(--text2);font-size:.82rem;}
+.aff-comm{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:10px;font-size:.85rem;font-weight:800;margin-bottom:1.25rem;}
+.upw .aff-comm{background:rgba(20,168,0,.12);color:#14a800;}
+.fvr .aff-comm{background:rgba(29,191,115,.12);color:#1dbf73;}
+.aff-steps{margin-bottom:1.5rem;}
+.aff-step{display:flex;align-items:flex-start;gap:.75rem;margin-bottom:.75rem;}
+.snum{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:900;flex-shrink:0;margin-top:.1rem;}
+.upw .snum{background:rgba(20,168,0,.15);color:#14a800;}
+.fvr .snum{background:rgba(29,191,115,.15);color:#1dbf73;}
+.stxt{color:var(--text2);font-size:.855rem;line-height:1.6;}
+.aff-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.85rem;border-radius:13px;font-family:var(--font);font-size:.9rem;font-weight:800;text-decoration:none;border:none;cursor:pointer;transition:all .25s;}
+.upw .aff-btn{background:linear-gradient(135deg,#14a800,#0d7a00);color:#fff;}
+.fvr .aff-btn{background:linear-gradient(135deg,#1dbf73,#159a5c);color:#fff;}
+.aff-btn:hover{opacity:.88;transform:translateY(-1px);}
+.aff-note{text-align:center;margin-top:1.25rem;color:var(--muted);font-size:.76rem;background:var(--surface2);border-radius:10px;padding:.7rem 1rem;}
+.hire-card{background:var(--surface);border:1px solid var(--border2);border-radius:22px;padding:2rem;display:flex;align-items:center;gap:1.75rem;margin-bottom:1.25rem;position:relative;overflow:hidden;transition:all .3s;flex-wrap:wrap;}
+.hire-card:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,0,0,.25);}
+.hire-card.upw:hover{border-color:rgba(20,168,0,.35);}
+.hire-card.fvr:hover{border-color:rgba(29,191,115,.35);}
+.hire-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;filter:blur(50px);opacity:.15;pointer-events:none;}
+.hire-card.upw::before{background:#14a800;}
+.hire-card.fvr::before{background:#1dbf73;}
+.hire-ico{width:68px;height:68px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;flex-shrink:0;}
+.hire-card.upw .hire-ico{background:rgba(20,168,0,.12);border:1.5px solid rgba(20,168,0,.2);}
+.hire-card.fvr .hire-ico{background:rgba(29,191,115,.12);border:1.5px solid rgba(29,191,115,.2);}
+.hire-body{flex:1;min-width:200px;}
+.hire-title{font-size:1.1rem;font-weight:900;margin-bottom:.35rem;}
+.hire-desc{color:var(--text2);font-size:.865rem;line-height:1.7;margin-bottom:.85rem;}
+.hire-cats{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.9rem;}
+.hcat{padding:.22rem .65rem;border-radius:7px;font-size:.72rem;font-weight:700;}
+.hire-card.upw .hcat{background:rgba(20,168,0,.1);color:#14a800;}
+.hire-card.fvr .hcat{background:rgba(29,191,115,.1);color:#1dbf73;}
+.hire-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.62rem 1.3rem;border-radius:11px;font-family:var(--font);font-size:.84rem;font-weight:800;text-decoration:none;transition:all .22s;border:none;cursor:pointer;}
+.hire-card.upw .hire-btn{background:rgba(20,168,0,.12);color:#14a800;border:1px solid rgba(20,168,0,.25);}
+.hire-card.fvr .hire-btn{background:rgba(29,191,115,.12);color:#1dbf73;border:1px solid rgba(29,191,115,.25);}
+.hire-btn:hover{opacity:.78;transform:translateY(-1px);}
+.prof-card{background:var(--surface);border:1px solid var(--border2);border-radius:24px;overflow:hidden;}
+.prof-top{padding:2rem;background:linear-gradient(135deg,rgba(20,168,0,.06),rgba(29,191,115,.04),rgba(124,111,255,.06));border-bottom:1px solid var(--border);display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+.prof-av{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#14a800,#34d399);display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:900;color:#fff;flex-shrink:0;}
+.prof-nm{font-size:1.4rem;font-weight:900;margin-bottom:.2rem;}
+.prof-ttl{color:var(--text2);font-size:.875rem;margin-bottom:.5rem;}
+.prof-tags{display:flex;gap:.35rem;flex-wrap:wrap;}
+.ptag{padding:.2rem .62rem;border-radius:7px;font-size:.7rem;font-weight:800;background:rgba(124,111,255,.1);color:var(--v);}
+.prof-body{padding:1.75rem;}
+.prof-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;}
+.pplat{border-radius:18px;padding:1.5rem;border:1px solid var(--border);transition:all .3s;}
+.pplat:hover{transform:translateY(-2px);}
+.pplat.upw{border-color:rgba(20,168,0,.2);background:rgba(20,168,0,.03);}
+.pplat.fvr{border-color:rgba(29,191,115,.2);background:rgba(29,191,115,.03);}
+.pplat-hdr{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;}
+.pplat-logo{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;}
+.pplat.upw .pplat-logo{background:rgba(20,168,0,.12);}
+.pplat.fvr .pplat-logo{background:rgba(29,191,115,.12);}
+.pplat-nm{font-size:.95rem;font-weight:800;}
+.pplat.upw .pplat-nm{color:#14a800;}
+.pplat.fvr .pplat-nm{color:#1dbf73;}
+.pplat-sub{color:var(--muted);font-size:.73rem;}
+.pservice{display:flex;align-items:center;gap:.5rem;padding:.45rem 0;border-bottom:1px solid var(--border);font-size:.83rem;color:var(--text2);}
+.pservice:last-child{border-bottom:none;}
+.pservice .ck{color:var(--tl);font-size:.85rem;}
+.prate{display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border-radius:9px;padding:.6rem .85rem;margin:1rem 0;}
+.rate-l{font-size:.72rem;color:var(--muted);font-weight:700;}
+.rate-v{font-size:.92rem;font-weight:900;}
+.pplat.upw .rate-v{color:#14a800;}
+.pplat.fvr .rate-v{color:#1dbf73;}
+.pplat-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.72rem;border-radius:11px;font-family:var(--font);font-size:.84rem;font-weight:800;text-decoration:none;border:none;cursor:pointer;transition:all .22s;}
+.pplat.upw .pplat-btn{background:linear-gradient(135deg,#14a800,#0d7a00);color:#fff;}
+.pplat.fvr .pplat-btn{background:linear-gradient(135deg,#1dbf73,#159a5c);color:#fff;}
+.pplat-btn:hover{opacity:.85;transform:translateY(-1px);}
+.calc-card{background:var(--surface);border:1px solid var(--border2);border-radius:22px;padding:2rem;}
+.calc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem;}
+.calc-inp{background:var(--surface2);border:1.5px solid var(--border);border-radius:12px;padding:1rem;text-align:center;transition:border-color .2s;}
+.calc-inp:hover{border-color:var(--border2);}
+.c-lbl{font-size:.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.35rem;}
+.c-val{font-size:1.35rem;font-weight:900;margin-bottom:.45rem;}
+.c-slider{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;background:var(--surface3);outline:none;cursor:pointer;}
+.c-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#14a800,#34d399);cursor:pointer;}
+.calc-res{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.rbox{border-radius:14px;padding:1.2rem;text-align:center;}
+.rbox.up-r{background:rgba(20,168,0,.08);border:1px solid rgba(20,168,0,.2);}
+.rbox.fv-r{background:rgba(29,191,115,.08);border:1px solid rgba(29,191,115,.2);}
+.rbox.tot{background:rgba(124,111,255,.08);border:1px solid rgba(124,111,255,.2);}
+.r-l{font-size:.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem;}
+.r-v{font-size:1.5rem;font-weight:900;}
+.rbox.up-r .r-v{color:#14a800;}
+.rbox.fv-r .r-v{color:#1dbf73;}
+.rbox.tot .r-v{color:var(--v);}
+.r-s{font-size:.73rem;color:var(--muted);margin-top:.2rem;}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.15rem;}
+.tip{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:1.4rem;transition:all .25s;}
+.tip:hover{border-color:var(--border2);transform:translateY(-3px);}
+.tip-i{font-size:1.7rem;margin-bottom:.8rem;}
+.tip-t{font-size:.96rem;font-weight:800;margin-bottom:.4rem;}
+.tip-d{color:var(--text2);font-size:.83rem;line-height:1.7;}
+@media(max-width:680px){
+  .aff-grid,.prof-cols,.calc-row,.calc-res{grid-template-columns:1fr;}
+  .hire-card{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="load-ring"></div>
+  <div class="load-txt" id="load-txt">Loading...</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="go('home')">⚡ <span data-en="Smart AI Tools" data-ur="سمارٹ اے آئی ٹولز">Smart AI Tools</span></div>
+
+  <div class="nav-center">
+    <a onclick="go('home')" id="nl-home" class="on" data-en="Home" data-ur="ہوم">Home</a>
+    <a onclick="go('categories')" id="nl-categories" data-en="Categories" data-ur="زمرے">Categories</a>
+    <a onclick="go('tools')" id="nl-tools" data-en="Tools" data-ur="ٹولز">Tools</a>
+    <a onclick="go('blog')" id="nl-blog" data-en="Blog" data-ur="بلاگ">Blog</a>
+    <a onclick="go('freelance')" id="nl-freelance" data-en="💼 Earn" data-ur="💼 کمائیں">💼 Earn</a>
+    <a onclick="go('about')" id="nl-about" data-en="About" data-ur="ہمارے بارے میں">About</a>
+    <a onclick="go('contact')" id="nl-contact" data-en="Contact" data-ur="رابطہ">Contact</a>
+  </div>
+
+  <div class="nav-right">
+    <!-- Language Toggle -->
+    <div class="lang-btn">
+      <button class="lang-opt on" id="lo-en" onclick="setLang('en')">EN</button>
+      <button class="lang-opt" id="lo-ur" onclick="setLang('ur')">اردو</button>
+    </div>
+    <button class="theme-btn" id="tbtn" onclick="toggleTheme()">🌙</button>
+    <button class="btn-nav" onclick="go('submit')" data-en="+ Submit Tool" data-ur="+ ٹول شامل کریں">+ Submit Tool</button>
+    <div class="ham" onclick="toggleDrawer()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="drawer" id="drawer">
+  <a onclick="go('home');closeD()" data-en="🏠 Home" data-ur="🏠 ہوم">🏠 Home</a>
+  <a onclick="go('categories');closeD()" data-en="📂 Categories" data-ur="📂 زمرے">📂 Categories</a>
+  <a onclick="go('tools');closeD()" data-en="🛠 Tools" data-ur="🛠 ٹولز">🛠 Tools</a>
+  <a onclick="go('blog');closeD()" data-en="📝 Blog" data-ur="📝 بلاگ">📝 Blog</a>
+  <a onclick="go('freelance');closeD()" data-en="💼 Earn (Upwork & Fiverr)" data-ur="💼 کمائیں (Upwork & Fiverr)">💼 Earn (Upwork & Fiverr)</a>
+  <a onclick="go('about');closeD()" data-en="👤 About" data-ur="👤 ہمارے بارے میں">👤 About</a>
+  <a onclick="go('contact');closeD()" data-en="📞 Contact" data-ur="📞 رابطہ">📞 Contact</a>
+</div>
+
+<!-- Back to Top -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Rating Modal -->
+<div class="overlay" id="ov" onclick="closeModal(event)">
+  <div class="modal">
+    <h3 data-en="Rate this Tool ⭐" data-ur="اس ٹول کو ریٹ کریں ⭐">Rate this Tool ⭐</h3>
+    <p id="modal-sub"></p>
+    <div class="star-row" id="star-row">
+      <span onclick="pickS(1)">⭐</span><span onclick="pickS(2)">⭐</span>
+      <span onclick="pickS(3)">⭐</span><span onclick="pickS(4)">⭐</span>
+      <span onclick="pickS(5)">⭐</span>
+    </div>
+    <textarea id="rv-txt" data-en="Write your review..." data-ur="اپنا تجربہ لکھیں..."></textarea>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()" data-en="Cancel" data-ur="منسوخ">Cancel</button>
+      <button class="btn-ok" onclick="submitR()" data-en="Submit ✓" data-ur="جمع کریں ✓">Submit ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ HOME ═══════ -->
+<div id="page-home" class="page on">
+  <div class="hero">
+    <div class="hero-mesh"></div>
+    <div class="hero-grid"></div>
+
+    <div class="hero-badge">🚀 <span data-en="15+ AI Tools · Updated May 2024" data-ur="15+ اے آئی ٹولز · مئی 2024 اپڈیٹ">15+ AI Tools · Updated May 2024</span></div>
+
+    <h1>
+      <span data-en="Discover the Best" data-ur="بہترین">Discover the Best</span><br>
+      <span class="g" data-en="AI Tools" data-ur="اے آئی ٹولز">AI Tools</span>
+      <span data-en=" in One Place" data-ur=" ایک جگہ پائیں"> in One Place</span>
+    </h1>
+
+    <p class="hero-sub" data-en="Welcome to Smart AI Tools – your free directory for discovering the best AI tools for writing, design, video, and more." data-ur="سمارٹ اے آئی ٹولز میں خوش آمدید – رائٹنگ، ڈیزائن، ویڈیو اور بہت کچھ کے لیے بہترین مفت اے آئی ٹولز۔">
+      Welcome to Smart AI Tools – your free directory for discovering the best AI tools for writing, design, video, and more.
+    </p>
+
+    <div class="hero-search">
+      <span class="si">🔍</span>
+      <input type="text" id="hq" data-en-placeholder="Search AI tools... e.g. ChatGPT, Canva" data-ur-placeholder="ٹول تلاش کریں... مثلاً ChatGPT" placeholder="Search AI tools... e.g. ChatGPT, Canva" onkeydown="if(event.key==='Enter')hSearch()">
+      <button class="sb" onclick="hSearch()" data-en="Search →" data-ur="تلاش کریں →">Search →</button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">15+</div><div class="stat-l" data-en="AI Tools" data-ur="اے آئی ٹولز">AI Tools</div></div>
+      <div class="stat"><div class="stat-n">3</div><div class="stat-l" data-en="Categories" data-ur="زمرے">Categories</div></div>
+      <div class="stat"><div class="stat-n">100%</div><div class="stat-l" data-en="Free to Browse" data-ur="مفت براؤز">Free to Browse</div></div>
+      <div class="stat"><div class="stat-n">⭐4.8</div><div class="stat-l" data-en="Avg Rating" data-ur="اوسط ریٹنگ">Avg Rating</div></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ad"><strong data-en="Advertisement" data-ur="اشتہار">Advertisement</strong>Google AdSense – 728×90 Leaderboard</div>
+
+    <div class="sec">
+      <div class="label" data-en="Explore" data-ur="دریافت کریں">Explore</div>
+      <div class="h1" data-en="Browse by Category" data-ur="زمرے کے مطابق دیکھیں">Browse by Category</div>
+      <div class="sub" data-en="Click any category to explore AI tools." data-ur="کسی بھی زمرے پر کلک کریں اور ٹولز دیکھیں۔">Click any category to explore AI tools.</div>
+      <div class="cat-grid">
+        <div class="cat-card w" onclick="fGo('writing')">
+          <div class="blob"></div>
+          <div class="cat-icon">✍️</div>
+          <h3 data-en="AI Writing" data-ur="اے آئی رائٹنگ">AI Writing</h3>
+          <p data-en="Chatbots, blog writers, copywriting assistants and more." data-ur="چیٹ بوٹس، بلاگ رائٹرز، کاپی رائٹنگ اسسٹنٹس اور بہت کچھ۔">Chatbots, blog writers, copywriting assistants and more.</p>
+          <span class="cat-cnt" data-en="5 Tools" data-ur="5 ٹولز">5 Tools</span>
+        </div>
+        <div class="cat-card im" onclick="fGo('image')">
+          <div class="blob"></div>
+          <div class="cat-icon">🎨</div>
+          <h3 data-en="Image Generator" data-ur="امیج جنریٹر">Image Generator</h3>
+          <p data-en="Turn text into stunning images, illustrations & designs." data-ur="متن سے شاندار تصاویر، مثالیں اور ڈیزائن بنائیں۔">Turn text into stunning images, illustrations & designs.</p>
+          <span class="cat-cnt" data-en="5 Tools" data-ur="5 ٹولز">5 Tools</span>
+        </div>
+        <div class="cat-card v" onclick="fGo('video')">
+          <div class="blob"></div>
+          <div class="cat-icon">🎬</div>
+          <h3 data-en="Video AI" data-ur="ویڈیو اے آئی">Video AI</h3>
+          <p data-en="AI-powered video creation, editing and animation tools." data-ur="اے آئی سے ویڈیو بنائیں، ایڈٹ کریں اور انیمیشن کریں۔">AI-powered video creation, editing and animation tools.</p>
+          <span class="cat-cnt" data-en="5 Tools" data-ur="5 ٹولز">5 Tools</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec" style="padding-top:0">
+      <div class="label" data-en="Trending" data-ur="ٹرینڈنگ">Trending</div>
+      <div class="h1" data-en="Popular Tools" data-ur="مشہور ٹولز">Popular Tools</div>
+      <div class="sub" data-en="Most visited AI tools this week." data-ur="اس ہفتے سب سے زیادہ دیکھے گئے ٹولز۔">Most visited AI tools this week.</div>
+      <div class="pop-grid" id="pop-grid"></div>
+    </div>
+
+    <div class="ad"><strong data-en="Advertisement" data-ur="اشتہار">Advertisement</strong>Google AdSense – 300×250 Rectangle</div>
+  </div>
+
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">⚡ Smart AI Tools</div>
+        <p data-en="Your free directory for the best AI tools. Made with ❤️ in Pakistan." data-ur="بہترین اے آئی ٹولز کی مفت ڈائریکٹری۔ پاکستان میں ❤️ سے بنایا گیا۔">Your free directory for the best AI tools. Made with ❤️ in Pakistan.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-en="Pages" data-ur="صفحات">Pages</h4>
+        <a onclick="go('home')" data-en="Home" data-ur="ہوم">Home</a>
+        <a onclick="go('tools')" data-en="All Tools" data-ur="تمام ٹولز">All Tools</a>
+        <a onclick="go('blog')" data-en="Blog" data-ur="بلاگ">Blog</a>
+        <a onclick="go('freelance')" data-en="💼 Earn (Upwork & Fiverr)" data-ur="💼 کمائیں">💼 Earn</a>
+        <a onclick="go('about')" data-en="About" data-ur="ہمارے بارے میں">About</a>
+        <a onclick="go('contact')" data-en="Contact" data-ur="رابطہ">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-en="Legal" data-ur="قانونی">Legal</h4>
+        <a onclick="go('privacy')" data-en="Privacy Policy" data-ur="رازداری کی پالیسی">Privacy Policy</a>
+        <a onclick="go('terms')" data-en="Terms & Conditions" data-ur="شرائط و ضوابط">Terms & Conditions</a>
+        <a onclick="go('disclaimer')" data-en="Disclaimer" data-ur="دستبرداری">Disclaimer</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-en="Categories" data-ur="زمرے">Categories</h4>
+        <a onclick="fGo('writing')" data-en="AI Writing" data-ur="اے آئی رائٹنگ">AI Writing</a>
+        <a onclick="fGo('image')" data-en="Image Generator" data-ur="امیج جنریٹر">Image Generator</a>
+        <a onclick="fGo('video')" data-en="Video AI" data-ur="ویڈیو اے آئی">Video AI</a>
+        <a onclick="go('submit')" data-en="Submit a Tool" data-ur="ٹول شامل کریں">Submit a Tool</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2024 Smart AI Tools · <span data-en="Made by Sajid Ali, Pakistan" data-ur="ساجد علی، پاکستان کی طرف سے">Made by Sajid Ali, Pakistan</span></p>
+      <p data-en="Not affiliated with any AI company." data-ur="کسی اے آئی کمپنی سے منسلک نہیں۔">Not affiliated with any AI company.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════ CATEGORIES ═══════ -->
+<div id="page-categories" class="page">
+  <div class="wrap sec">
+    <div class="label" data-en="Browse" data-ur="دیکھیں">Browse</div>
+    <div class="h1" data-en="All Categories" data-ur="تمام زمرے">All Categories</div>
+    <div class="sub" data-en="Choose a category to explore curated AI tools." data-ur="کوئی زمرہ منتخب کریں اور ٹولز دیکھیں۔">Choose a category to explore curated AI tools.</div>
+    <div class="cat-grid">
+      <div class="cat-card w" onclick="fGo('writing')"><div class="blob"></div><div class="cat-icon">✍️</div><h3 data-en="AI Writing" data-ur="اے آئی رائٹنگ">AI Writing</h3><p data-en="Blog writers, chatbots, email assistants." data-ur="بلاگ رائٹرز، چیٹ بوٹس، ای میل اسسٹنٹس۔">Blog writers, chatbots, email assistants.</p><span class="cat-cnt" data-en="5 Tools" data-ur="5 ٹولز">5 Tools</span></div>
+      <div class="cat-card im" onclick="fGo('image')"><div class="blob"></div><div class="cat-icon">🎨</div><h3 data-en="Image Generator" data-ur="امیج جنریٹر">Image Generator</h3><p data-en="Text-to-image AI, design & illustration tools." data-ur="ٹیکسٹ سے تصویر، ڈیزائن اور مثالیں۔">Text-to-image AI, design & illustration tools.</p><span class="cat-cnt" data-en="5 Tools" data-ur="5 ٹولز">5 Tools</span></div>
+      <div class="cat-card v" onclick="fGo('video')"><div class="blob"></div><div class="cat-icon">🎬</div><h3 data-en="Video AI" data-ur="ویڈیو اے آئی">Video AI</h3><p data-en="AI video creation, text-to-video, editing tools." data-ur="اے آئی ویڈیو بنانا، ٹیکسٹ سے ویڈیو، ایڈیٹنگ۔">AI video creation, text-to-video, editing tools.</p><span class="cat-cnt" data-en="5 Tools" data-ur="5 ٹولز">5 Tools</span></div>
+    </div>
+  </div>
+  <footer><div class="foot-bottom" style="max-width:1160px;margin:0 auto;padding:1.5rem;border-top:1px solid var(--border)"><p>© 2024 Smart AI Tools · <span>Sajid Ali</span></p></div></footer>
+</div>
+
+<!-- ═══════ TOOLS ═══════ -->
+<div id="page-tools" class="page">
+  <div class="wrap">
+    <div class="tools-bar">
+      <div>
+        <div class="label" data-en="Directory" data-ur="ڈائریکٹری">Directory</div>
+        <div class="h1" style="margin-bottom:0" data-en="AI Tools" data-ur="اے آئی ٹولز">AI Tools</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.65rem;align-items:flex-end">
+        <div class="search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="tq" data-en-placeholder="Search tools..." data-ur-placeholder="ٹول تلاش کریں..." placeholder="Search tools..." oninput="renderTools()">
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <div class="ftabs" id="ct">
+            <button class="ft on" onclick="setCat('all',this)" data-en="All" data-ur="سب">All</button>
+            <button class="ft" onclick="setCat('writing',this)" data-en="✍️ Writing" data-ur="✍️ رائٹنگ">✍️ Writing</button>
+            <button class="ft" onclick="setCat('image',this)" data-en="🎨 Image" data-ur="🎨 امیج">🎨 Image</button>
+            <button class="ft" onclick="setCat('video',this)" data-en="🎬 Video" data-ur="🎬 ویڈیو">🎬 Video</button>
+          </div>
+          <div class="ftabs" id="tt">
+            <button class="ft on" onclick="setType('all',this)" data-en="All Plans" data-ur="تمام پلانز">All Plans</button>
+            <button class="ft" onclick="setType('free',this)" data-en="Free" data-ur="مفت">Free</button>
+            <button class="ft" onclick="setType('paid',this)" data-en="Paid" data-ur="ادائیگی">Paid</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ad"><strong data-en="Advertisement" data-ur="اشتہار">Advertisement</strong>Google AdSense – Responsive Ad</div>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+  <footer><div class="foot-bottom" style="max-width:1160px;margin:0 auto;padding:1.5rem;border-top:1px solid var(--border)"><p>© 2024 Smart AI Tools · <span>Sajid Ali</span></p></div></footer>
+</div>
+
+<!-- ═══════ BLOG ═══════ -->
+<div id="page-blog" class="page">
+  <div class="wrap sec">
+    <div class="label" data-en="Articles" data-ur="مضامین">Articles</div>
+    <div class="h1" data-en="Blog & Guides" data-ur="بلاگ اور گائیڈز">Blog & Guides</div>
+    <div class="sub" data-en="Learn about the latest AI tools, tips and tutorials." data-ur="تازہ ترین اے آئی ٹولز، تجاویز اور ٹیوٹوریلز کے بارے میں جانیں۔">Learn about the latest AI tools, tips and tutorials.</div>
+    <div class="ad"><strong data-en="Advertisement" data-ur="اشتہار">Advertisement</strong>Google AdSense – Leaderboard</div>
+    <div class="blog-grid">
+      <div class="blog-card"><div class="blog-thumb b1">✍️</div><div class="blog-body"><div class="blog-meta"><span class="tag tw" data-en="Writing" data-ur="رائٹنگ">Writing</span><span class="blog-date">May 10, 2024</span></div><h3 data-en="Top 5 AI Writing Tools in 2024" data-ur="2024 میں بہترین 5 اے آئی رائٹنگ ٹولز">Top 5 AI Writing Tools in 2024</h3><p data-en="Discover the best AI writing assistants for bloggers, students, and professionals." data-ur="بلاگرز، طلباء اور پیشہ ور افراد کے لیے بہترین اے آئی رائٹنگ اسسٹنٹس۔">Discover the best AI writing assistants for bloggers, students, and professionals.</p><a class="read" data-en="Read More →" data-ur="مزید پڑھیں →">Read More →</a></div></div>
+      <div class="blog-card"><div class="blog-thumb b2">🎨</div><div class="blog-body"><div class="blog-meta"><span class="tag ti" data-en="Image" data-ur="امیج">Image</span><span class="blog-date">May 5, 2024</span></div><h3 data-en="Midjourney vs DALL·E 3 vs Firefly" data-ur="Midjourney بمقابلہ DALL·E 3 بمقابلہ Firefly">Midjourney vs DALL·E 3 vs Firefly</h3><p data-en="We compared the top AI image generators so you don't have to." data-ur="ہم نے آپ کے لیے ٹاپ اے آئی امیج جنریٹرز کا موازنہ کیا۔">We compared the top AI image generators so you don't have to.</p><a class="read" data-en="Read More →" data-ur="مزید پڑھیں →">Read More →</a></div></div>
+      <div class="blog-card"><div class="blog-thumb b3">🤖</div><div class="blog-body"><div class="blog-meta"><span class="tag tw" data-en="AI News" data-ur="اے آئی خبریں">AI News</span><span class="blog-date">Apr 28, 2024</span></div><h3 data-en="How to Use ChatGPT for Free in 2024" data-ur="2024 میں ChatGPT مفت میں کیسے استعمال کریں">How to Use ChatGPT for Free in 2024</h3><p data-en="A complete beginner's guide to getting started with ChatGPT." data-ur="ChatGPT شروع کرنے کے لیے مکمل گائیڈ۔">A complete beginner's guide to getting started with ChatGPT.</p><a class="read" data-en="Read More →" data-ur="مزید پڑھیں →">Read More →</a></div></div>
+      <div class="blog-card"><div class="blog-thumb b4">🎬</div><div class="blog-body"><div class="blog-meta"><span class="tag tv" data-en="Video" data-ur="ویڈیو">Video</span><span class="blog-date">Apr 20, 2024</span></div><h3 data-en="Best Free AI Video Tools for Beginners" data-ur="مبتدیوں کے لیے بہترین مفت اے آئی ویڈیو ٹولز">Best Free AI Video Tools for Beginners</h3><p data-en="Create professional videos without experience using AI video tools." data-ur="اے آئی ویڈیو ٹولز سے بغیر تجربے کے پیشہ ور ویڈیوز بنائیں۔">Create professional videos without experience using AI video tools.</p><a class="read" data-en="Read More →" data-ur="مزید پڑھیں →">Read More →</a></div></div>
+    </div>
+  </div>
+  <footer><div class="foot-bottom" style="max-width:1160px;margin:0 auto;padding:1.5rem;border-top:1px solid var(--border)"><p>© 2024 Smart AI Tools · <span>Sajid Ali</span></p></div></footer>
+</div>
+
+<!-- ═══════ ABOUT ═══════ -->
+<div id="page-about" class="page">
+  <div class="about-wrap">
+    <div class="label" data-en="About Us" data-ur="ہمارے بارے میں">About Us</div>
+    <div class="h1" style="margin-bottom:1.5rem" data-en="Who Made This?" data-ur="یہ کس نے بنایا؟">Who Made This?</div>
+    <div class="about-card">
+      <div class="av">S</div>
+      <div class="about-nm">Sajid Ali</div>
+      <div class="about-loc">📍 <span data-en="Pakistan" data-ur="پاکستان">Pakistan</span></div>
+      <div class="about-bio" data-en="I am a student and tech lover. I created Smart AI Tools to help people find useful AI tools easily. My goal is to make the world of AI more accessible — whether you're a student, creator, or professional." data-ur="میں ایک طالب علم اور ٹیکنالوجی کا شوقین ہوں۔ میں نے سمارٹ اے آئی ٹولز بنایا تاکہ لوگ آسانی سے مفید اے آئی ٹولز تلاش کر سکیں۔ میرا مقصد اے آئی کی دنیا کو سب کے لیے قابل رسائی بنانا ہے۔">
+        I am a student and tech lover. I created Smart AI Tools to help people find useful AI tools easily. My goal is to make the world of AI more accessible.
+      </div>
+      <div class="info-row">📧 sajidkhan@email.com</div>
+      <div class="info-row">🌍 <span data-en="Pakistan" data-ur="پاکستان">Pakistan</span></div>
+      <div class="info-row">🎯 <span data-en="Student & Tech Enthusiast" data-ur="طالب علم اور ٹیکنالوجی کا شوقین">Student & Tech Enthusiast</span></div>
+    </div>
+    <div class="ad"><strong data-en="Advertisement" data-ur="اشتہار">Advertisement</strong>Google AdSense – 300×250</div>
+  </div>
+  <footer><div class="foot-bottom" style="max-width:1160px;margin:0 auto;padding:1.5rem;border-top:1px solid var(--border)"><p>© 2024 Smart AI Tools · <span>Sajid Ali</span></p></div></footer>
+</div>
+
+<!-- ═══════ CONTACT ═══════ -->
+<div id="page-contact" class="page">
+  <div class="contact-wrap">
+    <div class="label" data-en="Contact" data-ur="رابطہ">Contact</div>
+    <div class="h1" style="margin-bottom:1.5rem" data-en="Get in Touch" data-ur="رابطہ کریں">Get in Touch</div>
+    <div class="contact-card">
+      <div class="email-row">📧 sajidkhan@email.com</div>
+      <div class="fg"><label data-en="Your Name" data-ur="آپ کا نام">Your Name</label><input id="cn" data-en-placeholder="e.g. Ahmed Khan" data-ur-placeholder="مثلاً احمد خان" placeholder="e.g. Ahmed Khan"></div>
+      <div class="fg"><label data-en="Email" data-ur="ای میل">Email</label><input id="ce" type="email" placeholder="your@email.com"></div>
+      <div class="fg">
+        <label data-en="Subject" data-ur="موضوع">Subject</label>
+        <select id="cs">
+          <option data-en="Suggest an AI Tool" data-ur="اے آئی ٹول تجویز کریں">Suggest an AI Tool</option>
+          <option data-en="Report an Issue" data-ur="مسئلہ رپورٹ کریں">Report an Issue</option>
+          <option data-en="Sponsorship / Advertising" data-ur="اسپانسرشپ / اشتہار">Sponsorship / Advertising</option>
+          <option data-en="General Question" data-ur="عمومی سوال">General Question</option>
+        </select>
+      </div>
+      <div class="fg"><label data-en="Message" data-ur="پیغام">Message</label><textarea id="cm" data-en-placeholder="Write your message here..." data-ur-placeholder="یہاں اپنا پیغام لکھیں..." placeholder="Write your message here..."></textarea></div>
+      <button class="btn-send" onclick="sendC()"><span data-en="Send Message →" data-ur="پیغام بھیجیں →">Send Message →</span></button>
+    </div>
+  </div>
+  <footer><div class="foot-bottom" style="max-width:1160px;margin:0 auto;padding:1.5rem;border-top:1px solid var(--border)"><p>© 2024 Smart AI Tools · <span>Sajid Ali</span></p></div></footer>
+</div>
+
+<!-- ═══════ SUBMIT ═══════ -->
+<div id="page-submit" class="page">
+  <div class="contact-wrap">
+    <div class="label" data-en="Contribute" data-ur="حصہ ڈالیں">Contribute</div>
+    <div class="h1" style="margin-bottom:1.5rem" data-en="Submit an AI Tool" data-ur="اے آئی ٹول شامل کریں">Submit an AI Tool</div>
+    <div class="contact-card">
+      <p style="color:var(--text2);font-size:.9rem;margin-bottom:1.5rem" data-en="Know a great AI tool we haven't listed? Submit it below!" data-ur="کوئی اچھا اے آئی ٹول جانتے ہیں جو ہم نے نہیں لگایا؟ نیچے بھیجیں!">Know a great AI tool we haven't listed? Submit it below!</p>
+      <div class="fg"><label data-en="Tool Name" data-ur="ٹول کا نام">Tool Name</label><input placeholder="e.g. Copy.ai"></div>
+      <div class="fg"><label data-en="Tool URL" data-ur="ٹول کا لنک">Tool URL</label><input type="url" placeholder="https://copy.ai"></div>
+      <div class="fg"><label data-en="Category" data-ur="زمرہ">Category</label><select><option data-en="AI Writing" data-ur="اے آئی رائٹنگ">AI Writing</option><option data-en="Image Generator" data-ur="امیج جنریٹر">Image Generator</option><option data-en="Video AI" data-ur="ویڈیو اے آئی">Video AI</option></select></div>
+      <div class="fg"><label data-en="Description" data-ur="تفصیل">Description</label><textarea data-en-placeholder="What does this tool do?" data-ur-placeholder="یہ ٹول کیا کرتا ہے؟" placeholder="What does this tool do?"></textarea></div>
+      <button class="btn-send" onclick="toast('✅ Tool submitted! We will review it soon.')"><span data-en="Submit Tool →" data-ur="ٹول جمع کریں →">Submit Tool →</span></button>
+    </div>
+  </div>
+  <footer><div class="foot-bottom" style="max-width:1160px;margin:0 auto;padding:1.5rem;border-top:1px solid var(--border)"><p>© 2024 Smart AI Tools · <span>Sajid Ali</span></p></div></footer>
+</div>
+
+<!-- ═══════ FREELANCE HUB ═══════ -->
+<div id="page-freelance" class="page">
+
+  <!-- Hero -->
+  <div class="fl-hero">
+    <div class="fl-mesh"></div>
+    <div class="fl-grid"></div>
+    <div class="fl-badge">💼 <span data-en="Freelance Hub – Earn with AI" data-ur="فری لانس ہب – اے آئی سے کمائیں">Freelance Hub – Earn with AI</span></div>
+    <h1><span data-en="Earn on" data-ur="کمائیں">Earn on</span> <span class="g-up">Upwork</span><br>&amp; <span class="g-fv">Fiverr</span> <span data-en="with AI Skills" data-ur="اے آئی مہارت سے">with AI Skills</span></h1>
+    <p class="fl-sub" data-en="Learn AI tools, start freelancing, and earn dollars from home. Pakistan से بھی ہو سکتا ہے!" data-ur="اے آئی ٹولز سیکھیں، فری لانسنگ شروع کریں، گھر بیٹھے ڈالر کمائیں!">Learn AI tools, start freelancing, and earn dollars from home. Pakistan سے بھی ہو سکتا ہے!</p>
+    <div class="ppills">
+      <a class="ppill ppill-up" href="https://upwork.com" target="_blank" rel="noopener">🟢 Upwork – Join Free</a>
+      <a class="ppill ppill-fv" href="https://fiverr.com" target="_blank" rel="noopener">💚 Fiverr – Start Selling</a>
+    </div>
+    <div class="earn-stats">
+      <div class="es"><div class="es-n">$150</div><div class="es-l" data-en="Upwork Affiliate" data-ur="اپ ورک ایفیلیٹ">Upwork Affiliate</div></div>
+      <div class="es"><div class="es-n">$100</div><div class="es-l" data-en="Fiverr Affiliate" data-ur="فیور ایفیلیٹ">Fiverr Affiliate</div></div>
+      <div class="es"><div class="es-n">$5–50</div><div class="es-l" data-en="Per Gig / Project" data-ur="فی گِگ / پروجیکٹ">Per Gig / Project</div></div>
+      <div class="es"><div class="es-n">∞</div><div class="es-l" data-en="Earning Potential" data-ur="کمائی کی صلاحیت">Earning Potential</div></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ad"><strong data-en="Advertisement" data-ur="اشتہار">Advertisement</strong>Google AdSense – 728×90</div>
+
+    <!-- 1. AFFILIATE -->
+    <div class="sec">
+      <div class="sec-hdr" style="text-align:center;margin-bottom:2.5rem">
+        <div class="label" data-en="💰 Passive Income" data-ur="💰 بغیر محنت کمائی">💰 Passive Income</div>
+        <div class="h1" data-en="Affiliate Programs" data-ur="ایفیلیٹ پروگرامز">Affiliate Programs</div>
+        <div class="sub" style="margin:0 auto" data-en="Put affiliate links on your website and earn commission on every signup." data-ur="اپنی ویب سائٹ پر ایفیلیٹ لنکس لگائیں اور ہر سائن اپ پر کمیشن کمائیں۔">Put affiliate links on your website and earn commission on every signup.</div>
+      </div>
+      <div class="aff-grid">
+        <div class="aff-card upw">
+          <div class="aff-logo"><div class="aff-ico">🟢</div><div><div class="aff-bname">Upwork</div><div class="aff-tag">World's largest freelance platform</div></div></div>
+          <div class="aff-comm">💵 <span data-en="$150 per new client signup" data-ur="ہر نئے کلائنٹ پر $150">$150 per new client signup</span></div>
+          <div class="aff-steps">
+            <div class="aff-step"><div class="snum">1</div><div class="stxt" data-en="Apply at upwork.com/affiliate" data-ur="upwork.com/affiliate پر apply کریں">Apply at upwork.com/affiliate</div></div>
+            <div class="aff-step"><div class="snum">2</div><div class="stxt" data-en="Get your unique affiliate link" data-ur="اپنا unique affiliate link لیں">Get your unique affiliate link</div></div>
+            <div class="aff-step"><div class="snum">3</div><div class="stxt" data-en="Add it to your website & social media" data-ur="Website اور social media پر لگائیں">Add it to your website &amp; social media</div></div>
+            <div class="aff-step"><div class="snum">4</div><div class="stxt" data-en="Earn $150 for every client who signs up" data-ur="ہر signup پر $150 تک کمائیں">Earn $150 for every client who signs up</div></div>
+          </div>
+          <a class="aff-btn" href="https://www.upwork.com/affiliate-program" target="_blank" rel="noopener" data-en="🟢 Apply for Upwork Affiliate →" data-ur="🟢 Upwork Affiliate کے لیے Apply کریں →">🟢 Apply for Upwork Affiliate →</a>
+          <div class="aff-note" data-en="⚠️ Apply officially at upwork.com — approval takes 2–5 days." data-ur="⚠️ upwork.com پر officially apply کریں — approval 2-5 دن میں ملتی ہے۔">⚠️ Apply officially at upwork.com — approval takes 2–5 days.</div>
+        </div>
+        <div class="aff-card fvr">
+          <div class="aff-logo"><div class="aff-ico">💚</div><div><div class="aff-bname">Fiverr</div><div class="aff-tag">Freelance services marketplace</div></div></div>
+          <div class="aff-comm">💵 <span data-en="$100 per buyer + 10% revenue share" data-ur="ہر خریدار پر $100 + 10% کمیشن">$100 per buyer + 10% revenue share</span></div>
+          <div class="aff-steps">
+            <div class="aff-step"><div class="snum">1</div><div class="stxt" data-en="Sign up at affiliates.fiverr.com (free)" data-ur="affiliates.fiverr.com پر مفت account بنائیں">Sign up at affiliates.fiverr.com (free)</div></div>
+            <div class="aff-step"><div class="snum">2</div><div class="stxt" data-en="Create links for any Fiverr service" data-ur="کسی بھی Fiverr service کا affiliate link بنائیں">Create links for any Fiverr service</div></div>
+            <div class="aff-step"><div class="snum">3</div><div class="stxt" data-en="Write 'Hire AI freelancer' articles with your link" data-ur="'AI freelancer hire کریں' articles لکھیں">Write 'Hire AI freelancer' articles with your link</div></div>
+            <div class="aff-step"><div class="snum">4</div><div class="stxt" data-en="Earn $100 on first purchase + 10% ongoing" data-ur="پہلی خریداری پر $100 + ongoing 10%">Earn $100 on first purchase + 10% ongoing</div></div>
+          </div>
+          <a class="aff-btn" href="https://affiliates.fiverr.com" target="_blank" rel="noopener" data-en="💚 Apply for Fiverr Affiliate →" data-ur="💚 Fiverr Affiliate کے لیے Apply کریں →">💚 Apply for Fiverr Affiliate →</a>
+          <div class="aff-note" data-en="✅ Fiverr affiliate approval is fast and easy — instant in most cases." data-ur="✅ Fiverr affiliate approval بہت تیز اور آسان ہے۔">✅ Fiverr affiliate approval is fast and easy — instant in most cases.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad"><strong data-en="Advertisement" data-ur="اشتہار">Advertisement</strong>Google AdSense – 300×250</div>
+
+    <!-- 2. HIRE SECTION -->
+    <div class="sec" style="padding-top:0">
+      <div style="text-align:center;margin-bottom:2.5rem">
+        <div class="label" data-en="🤝 Hire Experts" data-ur="🤝 ماہرین کو hire کریں">🤝 Hire Experts</div>
+        <div class="h1" data-en="Need an AI Freelancer?" data-ur="اے آئی فری لانسر چاہیے؟">Need an AI Freelancer?</div>
+        <div class="sub" style="margin:0 auto" data-en="Find expert AI freelancers on Upwork and Fiverr for any task." data-ur="Upwork اور Fiverr پر کسی بھی کام کے لیے ماہر AI freelancers ملتے ہیں۔">Find expert AI freelancers on Upwork and Fiverr for any task.</div>
+      </div>
+      <div class="hire-card upw">
+        <div class="hire-ico">🟢</div>
+        <div class="hire-body">
+          <div class="hire-title" data-en="Hire on Upwork – Top Verified Freelancers" data-ur="Upwork پر Hire کریں – تصدیق شدہ Freelancers">Hire on Upwork – Top Verified Freelancers</div>
+          <div class="hire-desc" data-en="AI chatbots, content writing, automation, image design — find verified experts at hourly or fixed price." data-ur="AI chatbots، content writing، automation — verified experts hourly یا fixed price پر۔">AI chatbots, content writing, automation, image design — find verified experts at hourly or fixed price.</div>
+          <div class="hire-cats">
+            <span class="hcat" data-en="🤖 AI Chatbot" data-ur="🤖 اے آئی چیٹ بوٹ">🤖 AI Chatbot</span>
+            <span class="hcat" data-en="✍️ AI Writing" data-ur="✍️ اے آئی رائٹنگ">✍️ AI Writing</span>
+            <span class="hcat" data-en="🎨 AI Design" data-ur="🎨 اے آئی ڈیزائن">🎨 AI Design</span>
+            <span class="hcat" data-en="⚡ Automation" data-ur="⚡ آٹومیشن">⚡ Automation</span>
+          </div>
+          <a class="hire-btn" href="https://www.upwork.com/hire/ai-developers/" target="_blank" rel="noopener" data-en="Find AI Experts on Upwork →" data-ur="Upwork پر AI Experts ڈھونڈیں →">Find AI Experts on Upwork →</a>
+        </div>
+      </div>
+      <div class="hire-card fvr">
+        <div class="hire-ico">💚</div>
+        <div class="hire-body">
+          <div class="hire-title" data-en="Hire on Fiverr – Starting from $5" data-ur="Fiverr پر Hire کریں – صرف $5 سے">Hire on Fiverr – Starting from $5</div>
+          <div class="hire-desc" data-en="AI services starting at $5. Logo, video, blog, voiceover — everything with AI freelancers." data-ur="Fiverr پر AI services $5 سے شروع۔ Logo، video، blog — سب کچھ AI freelancers سے۔">AI services starting at $5. Logo, video, blog, voiceover — everything with AI freelancers.</div>
+          <div class="hire-cats">
+            <span class="hcat" data-en="🎬 AI Video" data-ur="🎬 اے آئی ویڈیو">🎬 AI Video</span>
+            <span class="hcat" data-en="🖼️ AI Images" data-ur="🖼️ اے آئی تصاویر">🖼️ AI Images</span>
+            <span class="hcat" data-en="📝 AI Blog" data-ur="📝 اے آئی بلاگ">📝 AI Blog</span>
+            <span class="hcat" data-en="🎙️ AI Voiceover" data-ur="🎙️ اے آئی آواز">🎙️ AI Voiceover</span>
+          </div>
+          <a class="hire-btn" href="https://www.fiverr.com/categories/programming-tech/ai-services" target="_blank" rel="noopener" data-en="Find AI Services on Fiverr →" data-ur="Fiverr پر AI Services ڈھونڈیں →">Find AI Services on Fiverr →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. YOUR PROFILE -->
+    <div class="sec" style="padding-top:0">
+      <div style="text-align:center;margin-bottom:2.5rem">
+        <div class="label" data-en="🙋 Your Profile" data-ur="🙋 آپ کی Profile">🙋 Your Profile</div>
+        <div class="h1" data-en="Sajid Ali – AI Freelancer" data-ur="ساجد علی – اے آئی فری لانسر">Sajid Ali – AI Freelancer</div>
+        <div class="sub" style="margin:0 auto" data-en="Promote your services. Replace the links below with your real Upwork & Fiverr profile URLs." data-ur="نیچے اپنی real Upwork اور Fiverr profile کا URL لگائیں۔">Promote your services. Replace the links below with your real Upwork &amp; Fiverr profile URLs.</div>
+      </div>
+      <div class="prof-card">
+        <div class="prof-top">
+          <div class="prof-av">S</div>
+          <div style="flex:1">
+            <div class="prof-nm">Sajid Ali</div>
+            <div class="prof-ttl">🇵🇰 Pakistan · AI Tools Expert &amp; Web Developer</div>
+            <div class="prof-tags">
+              <span class="ptag">AI Tools</span><span class="ptag">Web Design</span>
+              <span class="ptag">ChatGPT</span><span class="ptag">Canva</span>
+              <span class="ptag">Content Writing</span><span class="ptag">Automation</span>
+            </div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:1.5rem;font-weight:900;background:linear-gradient(135deg,#14a800,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">⭐ 5.0</div>
+            <div style="color:var(--muted);font-size:.74rem;font-weight:700" data-en="Top Rated" data-ur="ٹاپ ریٹڈ">Top Rated</div>
+          </div>
+        </div>
+        <div class="prof-body">
+          <div class="prof-cols">
+            <div class="pplat upw">
+              <div class="pplat-hdr">
+                <div class="pplat-logo">🟢</div>
+                <div><div class="pplat-nm">Upwork</div><div class="pplat-sub" data-en="Top Rated Freelancer" data-ur="ٹاپ ریٹڈ فری لانسر">Top Rated Freelancer</div></div>
+              </div>
+              <div>
+                <div class="pservice"><span class="ck">✓</span><span data-en="AI Website Development" data-ur="اے آئی ویب سائٹ">AI Website Development</span></div>
+                <div class="pservice"><span class="ck">✓</span><span data-en="ChatGPT Prompt Engineering" data-ur="ChatGPT Prompt Engineering">ChatGPT Prompt Engineering</span></div>
+                <div class="pservice"><span class="ck">✓</span><span data-en="AI Content Writing" data-ur="اے آئی کنٹینٹ رائٹنگ">AI Content Writing</span></div>
+                <div class="pservice"><span class="ck">✓</span><span data-en="Canva Design & Branding" data-ur="Canva ڈیزائن">Canva Design &amp; Branding</span></div>
+              </div>
+              <div class="prate">
+                <div><div class="rate-l" data-en="Hourly Rate" data-ur="گھنٹے کی شرح">Hourly Rate</div><div class="rate-v">$10–25/hr</div></div>
+                <div><div class="rate-l" data-en="Projects" data-ur="پروجیکٹس">Projects</div><div style="font-size:.92rem;font-weight:900">50+</div></div>
+              </div>
+              <a class="pplat-btn" href="https://upwork.com" target="_blank" rel="noopener" data-en="🟢 Hire Me on Upwork →" data-ur="🟢 Upwork پر Hire کریں →">🟢 Hire Me on Upwork →</a>
+            </div>
+            <div class="pplat fvr">
+              <div class="pplat-hdr">
+                <div class="pplat-logo">💚</div>
+                <div><div class="pplat-nm">Fiverr</div><div class="pplat-sub" data-en="Level 2 Seller" data-ur="لیول 2 سیلر">Level 2 Seller</div></div>
+              </div>
+              <div>
+                <div class="pservice"><span class="ck">✓</span><span data-en="AI Website ($25+)" data-ur="اے آئی ویب سائٹ ($25+)">AI Website ($25+)</span></div>
+                <div class="pservice"><span class="ck">✓</span><span data-en="AI Image Generation ($5+)" data-ur="اے آئی تصویر ($5+)">AI Image Generation ($5+)</span></div>
+                <div class="pservice"><span class="ck">✓</span><span data-en="AI Blog Writing ($10+)" data-ur="اے آئی بلاگ ($10+)">AI Blog Writing ($10+)</span></div>
+                <div class="pservice"><span class="ck">✓</span><span data-en="Logo Design ($15+)" data-ur="لوگو ڈیزائن ($15+)">Logo Design ($15+)</span></div>
+              </div>
+              <div class="prate">
+                <div><div class="rate-l" data-en="Starting From" data-ur="شروعات">Starting From</div><div class="rate-v">$5/Gig</div></div>
+                <div><div class="rate-l" data-en="Reviews" data-ur="جائزے">Reviews</div><div style="font-size:.92rem;font-weight:900">⭐ 5.0</div></div>
+              </div>
+              <a class="pplat-btn" href="https://fiverr.com" target="_blank" rel="noopener" data-en="💚 Order on Fiverr →" data-ur="💚 Fiverr پر Order کریں →">💚 Order on Fiverr →</a>
+            </div>
+          </div>
+          <div style="margin-top:1rem;padding:1rem;background:var(--surface2);border-radius:12px;font-size:.83rem;color:var(--muted);text-align:center">
+            💡 <strong style="color:var(--text)" data-en="Replace links:" data-ur="لنک بدلیں:">Replace links:</strong>
+            <span data-en="Change href='https://upwork.com' and href='https://fiverr.com' to your real profile URLs." data-ur="دونوں buttons کا href اپنی real profile URL سے بدلیں۔">Change href to your real Upwork &amp; Fiverr profile URLs.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALCULATOR -->
+    <div class="sec" style="padding-top:0">
+      <div style="text-align:center;margin-bottom:2.5rem">
+        <div class="label" data-en="🧮 Calculator" data-ur="🧮 کیلکولیٹر">🧮 Calculator</div>
+        <div class="h1" data-en="Estimate Your Earnings" data-ur="اپنی کمائی کا اندازہ لگائیں">Estimate Your Earnings</div>
+        <div class="sub" style="margin:0 auto" data-en="Slide to see how much you could earn per month." data-ur="Slider چلائیں اور ماہانہ کمائی دیکھیں۔">Slide to see how much you could earn per month.</div>
+      </div>
+      <div class="calc-card">
+        <div class="calc-row">
+          <div class="calc-inp">
+            <div class="c-lbl" data-en="Daily Visitors" data-ur="روزانہ وزیٹرز">Daily Visitors</div>
+            <div class="c-val" id="cv1">500</div>
+            <input type="range" class="c-slider" id="sl1" min="100" max="10000" value="500" step="100" oninput="doCalc()">
+          </div>
+          <div class="calc-inp">
+            <div class="c-lbl" data-en="Upwork Signups/mo" data-ur="Upwork Signups/ماہ">Upwork Signups/mo</div>
+            <div class="c-val" id="cv2">5</div>
+            <input type="range" class="c-slider" id="sl2" min="1" max="50" value="5" oninput="doCalc()">
+          </div>
+          <div class="calc-inp">
+            <div class="c-lbl" data-en="Fiverr Orders/mo" data-ur="Fiverr Orders/ماہ">Fiverr Orders/mo</div>
+            <div class="c-val" id="cv3">8</div>
+            <input type="range" class="c-slider" id="sl3" min="1" max="100" value="8" oninput="doCalc()">
+          </div>
+        </div>
+        <div class="calc-res">
+          <div class="rbox up-r"><div class="r-l" data-en="Upwork Affiliate" data-ur="Upwork ایفیلیٹ">Upwork Affiliate</div><div class="r-v" id="rv1">$750</div><div class="r-s" data-en="per month" data-ur="ماہانہ">per month</div></div>
+          <div class="rbox fv-r"><div class="r-l" data-en="Fiverr Income" data-ur="Fiverr آمدنی">Fiverr Income</div><div class="r-v" id="rv2">$200</div><div class="r-s" data-en="per month" data-ur="ماہانہ">per month</div></div>
+          <div class="rbox tot"><div class="r-l" data-en="Total Estimate" data-ur="کل اندازہ">Total Estimate</div><div class="r-v" id="rv3">$950</div><div class="r-s" data-en="per month 🎉" data-ur="ماہانہ 🎉">per month 🎉</div></div>
+        </div>
+        <div style="margin-top:1rem;text-align:center;color:var(--muted);font-size:.76rem" data-en="⚠️ Estimate only. Actual earnings depend on traffic and conversion rate." data-ur="⚠️ صرف اندازہ۔ اصل کمائی traffic اور conversion rate پر منحصر ہے۔">⚠️ Estimate only. Actual earnings depend on traffic and conversion rate.</div>
+      </div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="sec" style="padding-top:0">
+      <div style="text-align:center;margin-bottom:2.5rem">
+        <div class="label" data-en="🚀 Tips" data-ur="🚀 تجاویز">🚀 Tips</div>
+        <div class="h1" data-en="How to Start Freelancing?" data-ur="فری لانسنگ کیسے شروع کریں؟">How to Start Freelancing?</div>
+        <div class="sub" style="margin:0 auto" data-en="Easy steps to succeed on Upwork and Fiverr with AI tools." data-ur="AI tools کے ساتھ Upwork اور Fiverr پر کامیاب ہونے کے آسان طریقے۔">Easy steps to succeed on Upwork and Fiverr with AI tools.</div>
+      </div>
+      <div class="tips-grid">
+        <div class="tip"><div class="tip-i">🎯</div><div class="tip-t" data-en="Complete Your Profile" data-ur="Profile مکمل کریں">Complete Your Profile</div><div class="tip-d" data-en="Add profile photo, bio, and skills. Keep it in English for international clients." data-ur="Profile photo، bio اور skills مکمل بھریں۔ International clients کے لیے English میں رکھیں۔">Add profile photo, bio, and skills. Keep it in English for international clients.</div></div>
+        <div class="tip"><div class="tip-i">💼</div><div class="tip-t" data-en="Build Portfolio First" data-ur="پہلے Portfolio بنائیں">Build Portfolio First</div><div class="tip-d" data-en="Create 3–5 sample projects like AI websites, logos or blog posts before applying for jobs." data-ur="Jobs apply کرنے سے پہلے 3-5 sample projects بنائیں۔">Create 3–5 sample projects like AI websites, logos or blog posts before applying.</div></div>
+        <div class="tip"><div class="tip-i">💰</div><div class="tip-t" data-en="Start with Low Prices" data-ur="کم price سے شروع کریں">Start with Low Prices</div><div class="tip-d" data-en="Begin at $5–10 to get reviews, then raise prices as you grow. Reviews are everything!" data-ur="شروع میں $5-10 سے شروع کریں۔ Reviews ملیں تو price بڑھائیں!">Begin at $5–10 to get reviews, then raise prices as you grow. Reviews are everything!</div></div>
+        <div class="tip"><div class="tip-i">⚡</div><div class="tip-t" data-en="Offer Fast Delivery" data-ur="Fast Delivery دیں">Offer Fast Delivery</div><div class="tip-d" data-en="AI tools make work fast. Offer 24hr delivery — clients love it and pay more for speed." data-ur="AI tools سے کام تیز ہوتا ہے۔ 24 گھنٹے delivery offer کریں۔">AI tools make work fast. Offer 24hr delivery — clients love it and pay more for speed.</div></div>
+        <div class="tip"><div class="tip-i">🌟</div><div class="tip-t" data-en="Always Get 5 Stars" data-ur="ہمیشہ 5 Star لیں">Always Get 5 Stars</div><div class="tip-d" data-en="Politely ask every client for a review. After 10+ five-star reviews, orders come automatically." data-ur="ہر client سے politely review مانگیں۔ 10+ reviews کے بعد orders خود آتے ہیں۔">Politely ask every client for a review. After 10+ five-star reviews, orders come automatically.</div></div>
+        <div class="tip"><div class="tip-i">📢</div><div class="tip-t" data-en="Promote Everywhere" data-ur="ہر جگہ Promote کریں">Promote Everywhere</div><div class="tip-d" data-en="Share your Fiverr/Upwork link on social media, WhatsApp groups, and this website." data-ur="اپنی profile کا link social media، WhatsApp groups اور اس website پر share کریں۔">Share your Fiverr/Upwork link on social media, WhatsApp groups, and this website.</div></div>
+      </div>
+    </div>
+
+    <div class="ad"><strong data-en="Advertisement" data-ur="اشتہار">Advertisement</strong>Google AdSense – 300×250</div>
+  </div>
+
+  <footer>
+    <div class="foot-bottom" style="max-width:1160px;margin:0 auto;border-top:1px solid var(--border);padding-top:1.5rem">
+      <p>© 2024 Smart AI Tools · <span>Sajid Ali</span></p>
+      <div style="display:flex;gap:1rem">
+        <a onclick="go('privacy')" style="color:var(--muted);font-size:.8rem;cursor:pointer" data-en="Privacy" data-ur="رازداری">Privacy</a>
+        <a onclick="go('terms')" style="color:var(--muted);font-size:.8rem;cursor:pointer" data-en="Terms" data-ur="شرائط">Terms</a>
+        <a onclick="go('disclaimer')" style="color:var(--muted);font-size:.8rem;cursor:pointer" data-en="Disclaimer" data-ur="دستبرداری">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+</div>
+<div id="page-privacy" class="page">
+  <div class="pol-wrap"><div class="pol-card">
+    <h1 data-en="Privacy Policy" data-ur="رازداری کی پالیسی">Privacy Policy</h1>
+    <p class="pol-upd" data-en="Last Updated: May 2024" data-ur="آخری اپڈیٹ: مئی 2024">Last Updated: May 2024</p>
+    <p data-en="Smart AI Tools does not collect personal information unless you use our contact form." data-ur="سمارٹ اے آئی ٹولز رابطہ فارم کے علاوہ ذاتی معلومات جمع نہیں کرتا۔">Smart AI Tools does not collect personal information unless you use our contact form.</p>
+    <h2 data-en="Google AdSense" data-ur="گوگل ایڈسینس">Google AdSense</h2>
+    <p data-en="We use Google AdSense to display ads. Google may use cookies for personalized advertising. You can opt out at aboutads.info." data-ur="ہم اشتہارات دکھانے کے لیے گوگل ایڈسینس استعمال کرتے ہیں۔">We use Google AdSense to display ads. Google may use cookies for personalized advertising. You can opt out at aboutads.info.</p>
+    <h2 data-en="Affiliate Links" data-ur="ایفیلیٹ لنکس">Affiliate Links</h2>
+    <p data-en="Some links may be affiliate links. We earn a small commission if you purchase through them at no extra cost to you." data-ur="کچھ لنکس ایفیلیٹ ہو سکتے ہیں۔ آپ کے خریداری پر ہمیں کمیشن ملتا ہے۔">Some links may be affiliate links. We earn a small commission if you purchase through them at no extra cost to you.</p>
+    <h2 data-en="Contact" data-ur="رابطہ">Contact</h2>
+    <p>sajidkhan@email.com</p>
+  </div></div>
+  <footer><div class="foot-bottom" style="max-width:1160px;margin:0 auto;padding:1.5rem;border-top:1px solid var(--border)"><p>© 2024 Smart AI Tools · <span>Sajid Ali</span></p></div></footer>
+</div>
+
+<!-- ═══════ TERMS ═══════ -->
+<div id="page-terms" class="page">
+  <div class="pol-wrap"><div class="pol-card">
+    <h1 data-en="Terms & Conditions" data-ur="شرائط و ضوابط">Terms & Conditions</h1>
+    <p class="pol-upd" data-en="Last Updated: May 2024" data-ur="آخری اپڈیٹ: مئی 2024">Last Updated: May 2024</p>
+    <p data-en="By using Smart AI Tools, you agree to these terms. The website is for informational purposes only." data-ur="سمارٹ اے آئی ٹولز استعمال کر کے آپ ان شرائط سے متفق ہیں۔">By using Smart AI Tools, you agree to these terms. The website is for informational purposes only.</p>
+    <h2 data-en="Content Accuracy" data-ur="مواد کی درستگی">Content Accuracy</h2>
+    <p data-en="Tool features and pricing may change. We strive to keep listings updated but make no guarantees." data-ur="ٹول کی خصوصیات اور قیمتیں بدل سکتی ہیں۔">Tool features and pricing may change. We strive to keep listings updated but make no guarantees.</p>
+    <h2 data-en="External Links" data-ur="بیرونی لنکس">External Links</h2>
+    <p data-en="We are not responsible for any third-party websites linked from this site." data-ur="ہم کسی بھی بیرونی ویب سائٹ کے لیے ذمہ دار نہیں۔">We are not responsible for any third-party websites linked from this site.</p>
+    <h2 data-en="Contact" data-ur="رابطہ">Contact</h2>
+    <p>sajidkhan@email.com</p>
+  </div></div>
+  <footer><div class="foot-bottom" style="max-width:1160px;margin:0 auto;padding:1.5rem;border-top:1px solid var(--border)"><p>© 2024 Smart AI Tools · <span>Sajid Ali</span></p></div></footer>
+</div>
+
+<!-- ═══════ DISCLAIMER ═══════ -->
+<div id="page-disclaimer" class="page">
+  <div class="pol-wrap"><div class="pol-card">
+    <h1 data-en="Disclaimer" data-ur="دستبرداری">Disclaimer</h1>
+    <p class="pol-upd" data-en="Last Updated: May 2024" data-ur="آخری اپڈیٹ: مئی 2024">Last Updated: May 2024</p>
+    <p data-en="Smart AI Tools is an independent directory. We are not affiliated with OpenAI, Google, Microsoft, Adobe, Canva, or any other AI company." data-ur="سمارٹ اے آئی ٹولز ایک آزاد ڈائریکٹری ہے۔ ہم کسی اے آئی کمپنی سے منسلک نہیں۔">Smart AI Tools is an independent directory. We are not affiliated with OpenAI, Google, Microsoft, Adobe, Canva, or any other AI company.</p>
+    <h2 data-en="Sponsored Content" data-ur="اسپانسرڈ مواد">Sponsored Content</h2>
+    <p data-en="Sponsored tools are clearly labeled. Paid placement does not affect our honest assessment." data-ur="اسپانسرڈ ٹولز واضح طور پر لیبل کیے گئے ہیں۔">Sponsored tools are clearly labeled. Paid placement does not affect our honest assessment.</p>
+    <h2 data-en="Contact" data-ur="رابطہ">Contact</h2>
+    <p>sajidkhan@email.com</p>
+  </div></div>
+  <footer><div class="foot-bottom" style="max-width:1160px;margin:0 auto;padding:1.5rem;border-top:1px solid var(--border)"><p>© 2024 Smart AI Tools · <span>Sajid Ali</span></p></div></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+   JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+/* ── DATA ── */
+const TOOLS = [
+  {id:1,name:"ChatGPT",     em:"🤖",cat:"writing",types:["free","paid"],feat:"Writing, Chatting, Q&A",     feat_ur:"رائٹنگ، چیٹنگ، سوال جواب",    rating:4.8,pop:true, sp:false,aff:true, desc:"OpenAI's powerful conversational AI. Write essays, code, emails and chat naturally about anything.",desc_ur:"اوپن اے آئی کا طاقتور اے آئی۔ مضامین، کوڈ، ای میلز لکھیں۔",link:"https://chat.openai.com"},
+  {id:2,name:"Claude",      em:"🧠",cat:"writing",types:["free","paid"],feat:"Writing, Analysis, Coding",  feat_ur:"رائٹنگ، تجزیہ، کوڈنگ",         rating:4.7,pop:true, sp:false,aff:false,desc:"Anthropic's AI — great for long documents, analysis, and creative writing.",desc_ur:"اینتھروپک کا اے آئی — لمبی دستاویزات اور تجزیہ کے لیے بہترین۔",link:"https://claude.ai"},
+  {id:3,name:"Google Gemini",em:"✨",cat:"writing",types:["free","paid"],feat:"Chatting, Search, Coding",  feat_ur:"چیٹنگ، سرچ، کوڈنگ",             rating:4.5,pop:true, sp:false,aff:false,desc:"Google's next-gen AI model. Understands text, images, audio, and code.",desc_ur:"گوگل کا اے آئی — متن، تصاویر، آڈیو اور کوڈ سمجھتا ہے۔",link:"https://gemini.google.com"},
+  {id:4,name:"MS Copilot",  em:"🪟",cat:"writing",types:["free","paid"],feat:"Office, Writing, Search",    feat_ur:"آفس، رائٹنگ، سرچ",               rating:4.3,pop:false,sp:false,aff:false,desc:"Microsoft's AI built into Windows, Edge, and Office 365.",desc_ur:"مائیکروسافٹ کا اے آئی — ونڈوز اور آفس میں شامل۔",link:"https://copilot.microsoft.com"},
+  {id:5,name:"Jasper AI",   em:"📝",cat:"writing",types:["paid"],        feat:"Marketing Copy, Blogging",   feat_ur:"مارکیٹنگ، بلاگنگ",              rating:4.4,pop:false,sp:true, aff:true, desc:"Professional AI copywriting tool for marketing teams and content creators.",desc_ur:"مارکیٹنگ ٹیموں کے لیے پیشہ ور اے آئی کاپی رائٹنگ ٹول۔",link:"https://jasper.ai"},
+  {id:6,name:"Canva",       em:"🎨",cat:"image",  types:["free","paid"],feat:"Design, Templates, AI Art",  feat_ur:"ڈیزائن، ٹیمپلیٹس، اے آئی آرٹ", rating:4.9,pop:true, sp:false,aff:true, desc:"Drag-and-drop design tool with AI features for social media, presentations and more.",desc_ur:"سوشل میڈیا، پریزنٹیشن کے لیے ڈریگ اور ڈراپ ڈیزائن ٹول۔",link:"https://canva.com"},
+  {id:7,name:"DALL·E 3",    em:"🖼️",cat:"image",  types:["paid"],        feat:"Text-to-Image Generation",  feat_ur:"ٹیکسٹ سے تصویر",                rating:4.6,pop:true, sp:false,aff:false,desc:"OpenAI's state-of-the-art image generator. Describe anything and get a stunning image.",desc_ur:"اوپن اے آئی کا امیج جنریٹر — الفاظ سے شاندار تصاویر بنائیں۔",link:"https://openai.com/dall-e-3"},
+  {id:8,name:"Midjourney",  em:"🌌",cat:"image",  types:["paid"],        feat:"AI Art, Illustration",       feat_ur:"اے آئی آرٹ، مثالیں",            rating:4.7,pop:true, sp:false,aff:false,desc:"Industry-leading AI art generator for cinematic, highly stylized images.",desc_ur:"صنعتی معیار کا اے آئی آرٹ جنریٹر — سینماٹک تصاویر۔",link:"https://midjourney.com"},
+  {id:9,name:"Adobe Firefly",em:"🔥",cat:"image", types:["free","paid"],feat:"Image Editing, Generative",  feat_ur:"امیج ایڈیٹنگ، جنریٹو",          rating:4.5,pop:false,sp:true, aff:true, desc:"Adobe's AI image generator integrated into Photoshop and Creative Cloud.",desc_ur:"ایڈوبی کا اے آئی — فوٹوشاپ میں شامل۔",link:"https://firefly.adobe.com"},
+  {id:10,name:"Stable Diffusion",em:"🎭",cat:"image",types:["free"],    feat:"Open-Source Image AI",       feat_ur:"اوپن سورس امیج اے آئی",         rating:4.3,pop:false,sp:false,aff:false,desc:"Free, open-source AI image model. Runs locally or in the cloud with massive community.",desc_ur:"مفت اوپن سورس اے آئی امیج ماڈل — لوکل یا کلاؤڈ میں چلائیں۔",link:"https://stability.ai"},
+  {id:11,name:"Runway ML",   em:"🎬",cat:"video",  types:["free","paid"],feat:"Video Generation & Editing", feat_ur:"ویڈیو جنریشن اور ایڈیٹنگ",      rating:4.6,pop:true, sp:false,aff:true, desc:"Advanced AI video platform. Generate videos from text, animate images and edit footage.",desc_ur:"اے آئی ویڈیو پلیٹ فارم — ٹیکسٹ سے ویڈیو، امیج انیمیشن۔",link:"https://runwayml.com"},
+  {id:12,name:"Sora",        em:"🎥",cat:"video",  types:["paid"],        feat:"Text-to-Video Generation",  feat_ur:"ٹیکسٹ سے ویڈیو",                rating:4.8,pop:true, sp:false,aff:false,desc:"OpenAI's text-to-video model that creates realistic video clips from text prompts.",desc_ur:"اوپن اے آئی کا ٹیکسٹ سے ویڈیو ماڈل۔",link:"https://openai.com/sora"},
+  {id:13,name:"Pika Labs",   em:"⚡",cat:"video",  types:["free","paid"],feat:"Video Creation, Animation", feat_ur:"ویڈیو بنانا، انیمیشن",           rating:4.4,pop:false,sp:false,aff:false,desc:"Create and animate videos using AI. Turn images or text into animated video clips.",desc_ur:"اے آئی سے ویڈیوز بنائیں اور انیمیٹ کریں۔",link:"https://pika.art"},
+  {id:14,name:"HeyGen",      em:"🎙️",cat:"video", types:["free","paid"],feat:"AI Avatars, Talking Videos", feat_ur:"اے آئی اوتار، بولتی ویڈیوز",     rating:4.5,pop:false,sp:true, aff:true, desc:"Create AI talking avatar videos for marketing, training — no camera needed.",desc_ur:"اے آئی اوتار ویڈیوز بنائیں — کیمرے کی ضرورت نہیں۔",link:"https://heygen.com"},
+  {id:15,name:"Kling AI",    em:"🎞️",cat:"video", types:["free","paid"],feat:"Video Generation",           feat_ur:"ویڈیو جنریشن",                   rating:4.3,pop:false,sp:false,aff:false,desc:"High-quality realistic video output from text and image prompts.",desc_ur:"ٹیکسٹ اور امیج پرامپٹس سے اعلیٰ معیار کی ویڈیو۔",link:"https://klingai.com"},
+];
+
+let aCat='all', aType='all', mTool=null, pStar=0, lang='en';
+const uRatings={};
+
+/* ── LANGUAGE ── */
+function setLang(l){
+  lang=l;
+  document.documentElement.setAttribute('data-lang',l);
+  document.documentElement.setAttribute('dir', l==='ur' ? 'rtl' : 'ltr');
+  document.getElementById('lo-en').classList.toggle('on', l==='en');
+  document.getElementById('lo-ur').classList.toggle('on', l==='ur');
+
+  // Update all data-en / data-ur elements
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    const v = el.getAttribute('data-'+l);
+    if(v) el.textContent = v;
+  });
+
+  // Placeholders
+  document.querySelectorAll('[data-'+l+'-placeholder]').forEach(el=>{
+    el.placeholder = el.getAttribute('data-'+l+'-placeholder');
+  });
+
+  // Loader text
+  document.getElementById('load-txt').textContent = l==='ur' ? 'لوڈ ہو رہا ہے...' : 'Loading...';
+
+  renderTools();
+  renderPop();
+}
+
+/* ── NAVIGATION ── */
+function go(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.nav-center a,.drawer a').forEach(x=>x.classList.remove('on'));
+  document.getElementById('page-'+p).classList.add('on');
+  ['nl','dl'].forEach(pre=>{
+    const el=document.getElementById(pre+'-'+p);
+    if(el) el.classList.add('on');
+  });
+  window.scrollTo(0,0);
+  if(p==='tools') renderTools();
+}
+
+/* ── THEME ── */
+function toggleTheme(){
+  const d=document.documentElement;
+  const isDark=d.getAttribute('data-theme')==='dark';
+  d.setAttribute('data-theme',isDark?'light':'dark');
+  document.getElementById('tbtn').textContent=isDark?'☀️':'🌙';
+}
+
+/* ── DRAWER ── */
+function toggleDrawer(){document.getElementById('drawer').classList.toggle('open');}
+function closeD(){document.getElementById('drawer').classList.remove('open');}
+
+/* ── BACK TO TOP ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('btt').classList.toggle('vis',window.scrollY>300);
+});
+
+/* ── TOAST ── */
+function toast(m){
+  const t=document.getElementById('toast');
+  t.textContent=m; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+/* ── SEARCH ── */
+function hSearch(){
+  const q=document.getElementById('hq').value.trim();
+  if(!q) return;
+  document.getElementById('tq').value=q;
+  aCat='all';aType='all';
+  resetFt();go('tools');
+}
+
+/* ── FILTER ── */
+function fGo(cat){
+  aCat=cat;aType='all';
+  document.getElementById('tq').value='';
+  resetFt();
+  document.querySelectorAll('#ct .ft').forEach(b=>{
+    b.classList.toggle('on', b.getAttribute('data-en').toLowerCase().includes(cat)||b.getAttribute('data-ur').includes(cat));
+  });
+  go('tools');
+}
+
+function setCat(c,b){
+  aCat=c;
+  document.querySelectorAll('#ct .ft').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); renderTools();
+}
+function setType(t,b){
+  aType=t;
+  document.querySelectorAll('#tt .ft').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); renderTools();
+}
+function resetFt(){
+  document.querySelectorAll('#ct .ft').forEach((b,i)=>b.classList.toggle('on',i===0));
+  document.querySelectorAll('#tt .ft').forEach((b,i)=>b.classList.toggle('on',i===0));
+}
+
+/* ── RENDER TOOLS ── */
+function renderTools(){
+  const q=(document.getElementById('tq').value||'').toLowerCase();
+  const grid=document.getElementById('tgrid');
+  const filtered=TOOLS.filter(t=>{
+    const mc=aCat==='all'||t.cat===aCat;
+    const mt=aType==='all'||t.types.includes(aType);
+    const mq=!q||t.name.toLowerCase().includes(q)||t.feat.toLowerCase().includes(q)||t.desc.toLowerCase().includes(q)||(t.feat_ur&&t.feat_ur.includes(q));
+    return mc&&mt&&mq;
+  });
+
+  if(!filtered.length){
+    const nm=lang==='ur'?'کوئی ٹول نہیں ملا 🔍':'No tools found 🔍';
+    const sub=lang==='ur'?'مختلف کلمات سے تلاش کریں۔':'Try a different search term or category.';
+    grid.innerHTML=`<div class="no-res"><h3>${nm}</h3><p>${sub}</p></div>`;
+    return;
+  }
+
+  grid.innerHTML=filtered.map(t=>{
+    const r=uRatings[t.id]||t.rating;
+    const stars=[1,2,3,4,5].map(n=>`<span style="font-size:.76rem;opacity:${n<=Math.round(r)?1:.3}">⭐</span>`).join('');
+    const catL=t.cat==='writing'?(lang==='ur'?'✍️ رائٹنگ':'✍️ Writing'):t.cat==='image'?(lang==='ur'?'🎨 امیج':'🎨 Image'):(lang==='ur'?'🎬 ویڈیو':'🎬 Video');
+    const catC=t.cat==='writing'?'tw':t.cat==='image'?'ti':'tv';
+    const desc=lang==='ur'&&t.desc_ur?t.desc_ur:t.desc;
+    const feat=lang==='ur'&&t.feat_ur?t.feat_ur:t.feat;
+    const vLbl=lang==='ur'?'ویب سائٹ دیکھیں →':'Visit Website →';
+    const ratLbl=lang==='ur'?'ریٹ کریں ⭐':'Rate ⭐';
+    const affLbl=lang==='ur'?'ایفیلیٹ':'Affiliate';
+    const popLbl=lang==='ur'?'🔥 مشہور':'🔥 Popular';
+    const spLbl=lang==='ur'?'اسپانسرڈ':'Sponsored';
+    const freeLbl=lang==='ur'?'مفت':'Free';
+    const paidLbl=lang==='ur'?'ادائیگی':'Paid';
+
+    return `<div class="tool${t.sp?' sp':''}">
+      <div class="tool-top">
+        <div class="tool-em">${t.em}</div>
+        <div style="flex:1;min-width:0">
+          <div class="tool-nm">${t.name}</div>
+          <div class="tool-ft">${feat}</div>
+          <div class="tool-rat">${stars}<span class="rat-n">${r.toFixed(1)}</span></div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag ${catC}">${catL}</span>
+        ${t.types.includes('free')?`<span class="tag tf">${freeLbl}</span>`:''}
+        ${t.types.includes('paid')?`<span class="tag tp">${paidLbl}</span>`:''}
+        ${t.pop?`<span class="tag tpop">${popLbl}</span>`:''}
+        ${t.sp?`<span class="tag tsp">${spLbl}</span>`:''}
+      </div>
+      <div class="tool-desc">${desc}</div>
+      <div class="tool-foot">
+        <a class="visit" href="${t.link}" target="_blank" rel="noopener">${vLbl}</a>
+        <div style="display:flex;gap:.4rem">
+          ${t.aff?`<button class="btn-aff" onclick="toast('🔗 ${lang==='ur'?'ایفیلیٹ لنک':'Affiliate link!'}')">${affLbl}</button>`:''}
+          <button class="btn-rate" onclick="openM(${t.id})">${ratLbl}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ── POPULAR ── */
+function renderPop(){
+  const pop=TOOLS.filter(t=>t.pop).slice(0,6);
+  document.getElementById('pop-grid').innerHTML=pop.map(t=>{
+    const tp=lang==='ur'?`${t.types.includes('free')?'مفت':'ادائیگی'} · ${t.cat==='writing'?'رائٹنگ':t.cat==='image'?'امیج':'ویڈیو'}`:`${t.types.includes('free')?'Free':'Paid'} · ${t.cat}`;
+    return `<div class="pop-card" onclick="fGo('${t.cat}')">
+      <div class="pop-em">${t.em}</div>
+      <div><div class="pop-nm">${t.name}</div><div class="pop-tp">${tp}</div></div>
+    </div>`;
+  }).join('');
+}
+
+/* ── MODAL ── */
+function openM(id){
+  mTool=TOOLS.find(t=>t.id===id); pStar=0;
+  document.getElementById('modal-sub').textContent=`"${mTool.name}" – ${lang==='ur'?'اپنا تجربہ شیئر کریں':'Share your experience'}`;
+  document.getElementById('rv-txt').value='';
+  document.getElementById('rv-txt').placeholder=lang==='ur'?'اپنا تجربہ لکھیں...':'Write your review...';
+  document.querySelectorAll('#star-row span').forEach(s=>s.classList.remove('sel'));
+  document.getElementById('ov').classList.add('open');
+}
+function closeModal(e){
+  if(!e||e.target===document.getElementById('ov'))
+    document.getElementById('ov').classList.remove('open');
+}
+function pickS(n){
+  pStar=n;
+  document.querySelectorAll('#star-row span').forEach((s,i)=>s.classList.toggle('sel',i<n));
+}
+function submitR(){
+  if(!pStar){toast(lang==='ur'?'⚠️ پہلے ستارہ منتخب کریں!':'⚠️ Please pick a star rating!');return;}
+  uRatings[mTool.id]=pStar;
+  closeModal();renderTools();
+  toast(`✅ ${lang==='ur'?'شکریہ! آپ نے':'Thank you! You rated'} ${mTool.name} ${pStar}⭐`);
+}
+
+/* ── CONTACT ── */
+function sendC(){
+  const n=document.getElementById('cn').value.trim();
+  const e=document.getElementById('ce').value.trim();
+  const m=document.getElementById('cm').value.trim();
+  if(!n||!e||!m){toast(lang==='ur'?'⚠️ تمام خانے پُر کریں۔':'⚠️ Please fill all fields.');return;}
+  document.getElementById('cn').value='';
+  document.getElementById('ce').value='';
+  document.getElementById('cm').value='';
+  toast(lang==='ur'?'✅ پیغام بھیج دیا گیا! ساجد جلد جواب دیں گے۔':'✅ Message sent! Sajid will reply soon.');
+}
+
+/* ── LOADER ── */
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('out'),1500);
+});
+
+/* ── CALCULATOR ── */
+function doCalc(){
+  const v=+document.getElementById('sl1').value;
+  const u=+document.getElementById('sl2').value;
+  const f=+document.getElementById('sl3').value;
+  document.getElementById('cv1').textContent=v.toLocaleString();
+  document.getElementById('cv2').textContent=u;
+  document.getElementById('cv3').textContent=f;
+  const upE=u*150, fvE=f*25;
+  document.getElementById('rv1').textContent='$'+upE.toLocaleString();
+  document.getElementById('rv2').textContent='$'+fvE.toLocaleString();
+  document.getElementById('rv3').textContent='$'+(upE+fvE).toLocaleString();
+}
+
+/* ── INIT ── */
+renderTools();
+renderPop();
+</script>
+</body>
+</html>
